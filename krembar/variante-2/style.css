@@ -1,4 +1,4 @@
-@font-face{font-family:"Melodrama";src:url(assets/fonts/melodrama-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Rakkas";src:url(assets/fonts/rakkas.woff2) format("woff2");font-weight:400;font-display:swap;size-adjust:110%}
 @font-face{font-family:"Golos";src:url(assets/fonts/golos.woff2) format("woff2");font-weight:400 900;font-display:swap}
 :root{
   --kessel:#050505;      /* Schwarz der Bilder, darum gehen Foto und Seite ineinander über */
@@ -23,7 +23,7 @@ a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
 button,input{font:inherit;color:inherit}
 ::selection{background:var(--safran);color:var(--kessel)}
 :focus-visible{outline:3px solid var(--safran);outline-offset:4px}
-h1,h2,h3,.zahl,.m,.name b{font-family:"Melodrama",serif;font-weight:700;line-height:1;letter-spacing:-.015em;text-wrap:balance}
+h1,h2,h3,.zahl,.m,.name b{font-family:"Rakkas",serif;font-weight:400;line-height:1;letter-spacing:-.01em;text-wrap:balance}
 h2{font-size:var(--gross)}
 .lead{font-size:var(--lead);line-height:1.45;max-width:34em;text-wrap:pretty}
 .skip{position:fixed;left:var(--rand);top:-100px;z-index:50;background:var(--safran);color:var(--kessel);padding:.75em 1.25em}
@@ -63,7 +63,7 @@ h2{font-size:var(--gross)}
 .statement{grid-column:8/-1;font-size:clamp(1.25rem,1.1rem + .75vw,1.75rem);line-height:1.4;text-wrap:pretty}
 .abend{grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:baseline;text-decoration:none;position:relative;transition:color .35s}
 .abende .statement + .abend{margin-top:clamp(32px,5vw,80px)}
-.abend h3{grid-column:1/8;font-size:clamp(4rem,15vw,15rem);line-height:1.14;padding-bottom:.1em;letter-spacing:-.03em;transition:translate .6s var(--aus)}
+.abend h3{grid-column:1/8;font-size:clamp(4rem,13.6vw,14rem);line-height:1.14;padding-bottom:.1em;letter-spacing:-.03em;transition:translate .6s var(--aus)}
 .abend p{grid-column:8/-1;font-size:var(--lead);line-height:1.45}
 .abend:hover,.abend:focus-visible{color:var(--safran)}
 .abend:hover h3{translate:.12em 0}
@@ -93,7 +93,7 @@ h2{font-size:var(--gross)}
 .fahrt{object-position:50% 100%}
 .preis{position:absolute;inset:0;background:var(--safran);color:var(--kessel);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;grid-template-rows:auto 1fr;padding:clamp(88px,12svh,130px) var(--rand) clamp(32px,6svh,72px)}
 .preis h3{grid-column:1/-1;font-size:var(--gross)}
-.zahl{grid-column:1/10;align-self:end;font-size:min(34vw,62svh);line-height:.8;letter-spacing:-.04em}
+.zahl{grid-column:1/10;align-self:end;font-size:min(31vw,55svh,110svh - 460px);line-height:.9;letter-spacing:.02em;word-spacing:-.1em;white-space:nowrap}
 .preis-text{grid-column:9/-1;align-self:end;font-size:var(--lead);line-height:1.4;font-weight:500}
 .preis .btn{margin-top:1.5rem}
 .js .buffet.live{height:460svh}
@@ -118,7 +118,7 @@ h2{font-size:var(--gross)}
 .freitag h2{position:absolute;z-index:3;left:var(--rand);top:clamp(28px,6svh,72px);width:min(37vw,8em);font-size:clamp(2.5rem,5vw,5.25rem)}
 .dunst{z-index:2;mix-blend-mode:screen;pointer-events:none}
 .name{position:absolute;z-index:1;inset:27svh 0 auto;text-align:center;color:var(--safran)}
-.name b{display:block;font-size:min(calc(150vw/var(--n,4)),44svh);line-height:.86;letter-spacing:-.03em}
+.name b{display:block;font-size:min(calc(140vw/var(--n,4)),44svh);line-height:.86;letter-spacing:-.03em}
 .name span{display:block;margin-top:.5em;font-size:var(--mittel);line-height:1.1;color:var(--reis)}
 #song-form{position:absolute;z-index:3;inset:auto var(--rand) clamp(28px,5svh,56px);display:grid;grid-template-columns:1fr 1.4fr auto;gap:16px;align-items:end}
 label{display:grid;gap:.4em;font-weight:500;font-size:var(--klein)}
@@ -136,8 +136,7 @@ input::placeholder{color:#6B6257;opacity:1}
 .raeume dt{order:1;font-weight:600;font-size:var(--lead);margin-top:.9em}
 .raeume dd:last-child{order:2;color:var(--glasur-hell);max-width:22em;min-height:4.7em}
 .m{white-space:nowrap;line-height:.85}
-/* Golos statt Melodrama: deren Null ist durchgestrichen. Größe folgt der Wurzel der Fläche */
-.raeume .m{font-family:Golos,sans-serif;font-weight:600;letter-spacing:-.045em;white-space:nowrap}
+/* Größe folgt der Wurzel der Fläche */
 .m1{font-size:5.2vw}.m2{font-size:6vw}.m3{font-size:10.4vw}
 
 .faq{padding:clamp(80px,11vw,170px) var(--rand);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
@@ -193,7 +192,7 @@ h2[data-reveal]{padding-block:.22em;margin-block:-.22em}
   .preis{grid-template-rows:auto 1fr auto}.preis-text{grid-column:1/-1}
   .preis .btn{width:100%}
   .zahl{grid-column:1/-1;align-self:center}
-  .zahl{font-size:44vw}
+  .zahl{font-size:38vw}
   .dessert{padding-bottom:56px}
   .dessert img{width:calc(100% + var(--rand)*2);margin:0 calc(var(--rand)*-1)}
   .konzert{min-height:88svh}
