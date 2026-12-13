@@ -38,6 +38,8 @@ const light = () => {
   });
 };
 const serve = (i, behavior = calm ? 'auto' : 'smooth') => row.scrollTo({ left: plates[i].offsetLeft - row.offsetLeft - (row.clientWidth - plates[i].offsetWidth) / 2, behavior });
+// Alle Teller laden, bevor der Abschnitt ins Bild kommt, sonst fehlen die Nachbarn am Rand
+new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); $$('img', row).forEach(i => { i.loading = 'eager'; }); } }, { rootMargin: '150% 0px' }).observe(row);
 const go = i => { goal = wrap(i); serve(goal); };
 names.forEach((b, i) => b.addEventListener('click', () => go(i)));
 prevDish.addEventListener('click', () => go(goal - 1));
