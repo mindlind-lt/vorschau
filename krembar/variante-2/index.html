@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#050505">
 <link rel="icon" href="logo/krembar-mark.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/rakkas.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?867ef6ed">
+<link rel="stylesheet" href="style.css?f7b5f4a9">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -48,8 +48,8 @@
   <div class="namen" role="group" aria-label="Gericht wählen"><button type="button" data-k="manti" aria-pressed="false">Manti</button><button type="button" data-k="plov" aria-pressed="false">Plov</button><button type="button" data-k="beschbarmak" aria-pressed="false">Beschbarmak</button><button type="button" data-k="olivier" aria-pressed="false">Olivier</button><button type="button" data-k="samsa" aria-pressed="false">Samsa</button></div>
   <div class="karussell">
     <ul class="teller" tabindex="0" aria-label="Gerichte, mit den Pfeiltasten blättern"><li id="g-manti"><img src="assets/web/manti.webp" width="1500" height="1200" alt="Manti auf einem blau bemalten Teller im Scheinwerferlicht" loading="lazy" draggable="false"><div><h3>Manti</h3><p>Große Teigtaschen aus dem Dampf, gefüllt mit Fleisch und Zwiebeln. Obendrauf kommt ein Löffel Smetana.</p></div></li><li id="g-plov"><img src="assets/web/plov.webp" width="1500" height="1200" alt="Plov auf einem blau bemalten Teller im Scheinwerferlicht" loading="lazy" draggable="false"><div><h3>Plov</h3><p>Reis, Rindfleisch und Möhren aus dem Kessel, mit ganzen Knoblauchknollen. In Usbekistan das Essen für jeden großen Anlass.</p></div></li><li id="g-beschbarmak"><img src="assets/web/beschbarmak.webp" width="1500" height="1200" alt="Beschbarmak auf einem blau bemalten Teller im Scheinwerferlicht" loading="lazy" draggable="false"><div><h3>Beschbarmak</h3><p>Breite Nudelblätter mit gekochtem Fleisch, Zwiebeln und Brühe. Der Name heißt „fünf Finger“, weil man früher mit der Hand aß.</p></div></li><li id="g-olivier"><img src="assets/web/olivier.webp" width="1500" height="1200" alt="Olivier auf einem blau bemalten Teller im Scheinwerferlicht" loading="lazy" draggable="false"><div><h3>Olivier</h3><p>Kartoffeln, Erbsen, Gurken, Ei und Fleisch in kleinen Würfeln. In vielen Familien beginnt ohne ihn kein Silvester.</p></div></li><li id="g-samsa"><img src="assets/web/samsa.webp" width="1500" height="1200" alt="Samsa auf einem blau bemalten Teller im Scheinwerferlicht" loading="lazy" draggable="false"><div><h3>Samsa</h3><p>Blätterteig mit Lamm und Zwiebeln, im Ofen gebacken und mit Schwarzkümmel bestreut. Heiß essen.</p></div></li></ul>
-    <button class="btn blatt zurueck" type="button" data-w="Vorheriges Gericht"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg><span></span></button>
-    <button class="btn blatt weiter" type="button" data-w="Nächstes Gericht"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg></button>
+    <button class="blatt zurueck" type="button" data-w="Vorheriges Gericht"><svg viewBox="0 0 40 16" aria-hidden="true"><path d="M39 8H2M9 1L2 8l7 7"/></svg><span></span></button>
+    <button class="blatt weiter" type="button" data-w="Nächstes Gericht"><span></span><svg viewBox="0 0 40 16" aria-hidden="true"><path d="M1 8h37M31 1l7 7-7 7"/></svg></button>
   </div>
 </section>
 
@@ -116,15 +116,88 @@
   <div class="tisch-form">
     <h2 id="h-tisch" data-reveal>Ihr Tisch im Krembar</h2>
     <p class="kontakt">Büdericher Str. 26, 41460 Neuss<br><a href="tel:+4921313666772">02131 3666772</a>, <a href="mailto:info@event-brasserie.de">info@event-brasserie.de</a></p>
-    <form id="book-form">
-      <label class="voll">Datum<input id="b-date" type="date" required aria-describedby="b-hint"></label>
-      <p id="b-hint" class="hint voll" aria-live="polite">Freitag ist Karaoke, Samstag ist Buffet.</p>
-      <label>Name<input id="b-name" type="text" required autocomplete="name"></label>
-      <label>Gäste<input id="b-guests" type="number" min="1" max="200" value="4" required></label>
-      <label class="voll">Ihr Lied, falls Sie singen<input id="b-song" type="text" maxlength="60"></label>
-      <button class="btn voll" type="submit">Reservierung per E-Mail anfragen</button>
-      <p class="hint voll">Ihr E-Mail-Programm öffnet sich mit fertigem Text. Fest ist der Tisch, sobald wir antworten.</p>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M4 6.5h16v13H4zM4 10.5h16M8 4v4M16 4v4"/></symbol>
+  <symbol id="i-uhr" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8.2" r="3.7"/><path d="M4.8 19.6c.9-3.6 3.7-5.4 7.2-5.4s6.300 1.800 7.200 5.400"/></symbol>
+  <symbol id="i-post" viewBox="0 0 24 24"><path d="M3.800 6h16.400v12H3.800zM4 6.500l8 6.500 8-6.500"/></symbol>
+  <symbol id="i-tel" viewBox="0 0 24 24"><path d="M8.300 4.200l1.900 4.200-2.100 1.700c1.100 2.400 2.900 4.200 5.300 5.300l1.700-2.100 4.200 1.900c.2 2.500-1.400 4.500-3.800 4.300C9.200 18.900 4.600 14.300 4 8c-.2-2.400 1.800-4 4.300-3.800z"/></symbol>
+  <symbol id="i-mikro" viewBox="0 0 24 24"><rect x="9" y="3.500" width="6" height="10.500" rx="3"/><path d="M5.800 11.500a6.200 6.200 0 0 0 12.400 0M12 17.700v3"/></symbol>
+  <symbol id="i-teller" viewBox="0 0 24 24"><path d="M3 17h18M5 17a7 7 0 0 1 14 0M12 10V7.500"/></symbol>
+  <symbol id="i-links" viewBox="0 0 24 24"><path d="M14.500 5.500L8 12l6.500 6.500"/></symbol>
+  <symbol id="i-rechts" viewBox="0 0 24 24"><path d="M9.500 5.500L16 12l-6.500 6.500"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M6 12h12"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></symbol>
+</svg>
+    <noscript><p>Bitte rufen Sie uns zum Reservieren an: 02131 3666772.</p></noscript>
+    <form id="book-form" class="res" action="anfrage.php" method="post" novalidate>
+      <div class="f" data-f="datum">
+        <span class="l" id="l-datum">Datum</span>
+        <button class="box" type="button" id="b-date" popovertarget="kalender" aria-haspopup="dialog" aria-labelledby="l-datum b-date-wert" aria-describedby="e-datum"><svg><use href="#i-tag"/></svg><span id="b-date-wert" class="leer">Tag wählen</span></button>
+        <span class="err" id="e-datum"></span>
+      </div>
+      <div class="f" data-f="zeit">
+        <span class="l" id="l-zeit">Uhrzeit</span>
+        <button class="box" type="button" id="b-time" popovertarget="uhrzeiten" aria-haspopup="dialog" aria-labelledby="l-zeit b-time-wert" aria-describedby="e-zeit" disabled><svg><use href="#i-uhr"/></svg><span id="b-time-wert" class="leer">Zuerst Datum</span></button>
+        <span class="err" id="e-zeit"></span>
+      </div>
+      <p class="abendinfo" id="b-hint" aria-live="polite"></p>
+      <div class="f" data-f="name">
+        <label class="l" for="b-name">Ihr Name</label>
+        <div class="box"><svg aria-hidden="true"><use href="#i-person"/></svg><input id="b-name" name="name" type="text" autocomplete="name" maxlength="60" required aria-describedby="e-name"></div>
+        <span class="err" id="e-name"></span>
+      </div>
+      <div class="f" data-f="personen">
+        <label class="l" for="b-guests">Personen</label>
+        <div class="box stufe"><button type="button" data-um="-1" aria-label="Eine Person weniger"><svg aria-hidden="true"><use href="#i-minus"/></svg></button><input id="b-guests" name="personen" type="text" inputmode="numeric" maxlength="3" value="2" required aria-describedby="e-personen"><button type="button" data-um="1" aria-label="Eine Person mehr"><svg aria-hidden="true"><use href="#i-plus"/></svg></button></div>
+        <span class="err" id="e-personen"></span>
+      </div>
+      <div class="f breit" data-f="email">
+        <label class="l" for="b-mail">E-Mail</label>
+        <div class="box"><svg aria-hidden="true"><use href="#i-post"/></svg><input id="b-mail" name="email" type="email" autocomplete="email" maxlength="120" required aria-describedby="e-email"></div>
+        <span class="err" id="e-email"></span>
+      </div>
+      <div class="f breit" data-f="telefon">
+        <label class="l" for="b-tel">Telefon <span>(optional)</span></label>
+        <div class="box"><svg aria-hidden="true"><use href="#i-tel"/></svg><input id="b-tel" name="telefon" type="tel" autocomplete="tel" maxlength="30" aria-describedby="e-telefon"></div>
+        <span class="err" id="e-telefon"></span>
+      </div>
+      <div class="extra" id="b-extra">
+        <button class="extra-auf" type="button" aria-expanded="false" aria-controls="b-extra-inhalt"><svg aria-hidden="true"><use href="#i-plus"/></svg>Wunschlied und besondere Wünsche</button>
+        <div class="extra-inhalt" id="b-extra-inhalt" inert><div>
+          <div class="f" data-f="lied">
+            <label class="l" for="b-song">Wunschlied</label>
+            <div class="box"><svg aria-hidden="true"><use href="#i-mikro"/></svg><input id="b-song" name="lied" type="text" autocomplete="off" maxlength="60" disabled placeholder="Nur freitags"></div>
+            <span class="err" id="e-lied"></span>
+          </div>
+          <div class="f" data-f="wunsch">
+            <label class="l" for="b-wish">Besondere Wünsche</label>
+            <div class="box"><textarea id="b-wish" name="wunsch" rows="1" maxlength="500" placeholder="z. B. Kinderstuhl"></textarea></div>
+            <span class="err" id="e-wunsch"></span>
+          </div>
+        </div></div>
+      </div>
+      <div class="falle" aria-hidden="true"><label>Bitte leer lassen<input name="adresse2" type="text" tabindex="-1" autocomplete="off"></label></div>
+      <div class="panne" id="b-panne" role="alert" hidden></div>
+      <button class="btn senden" type="submit"><i aria-hidden="true"></i><span>Reservierung anfragen</span></button>
+      <p class="hint">Fest ist Ihr Tisch erst, wenn wir ihn bestätigen. Ihre Angaben nutzen wir nur für diese Anfrage. <a href="https://www.event-brasserie.de/datenschutz">Datenschutz</a></p>
     </form>
+    <div class="danke" id="b-danke" tabindex="-1" hidden>
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"/><path d="M14.500 24.500l6.500 6.500 13-14"/></svg>
+      <h3>Ihre Anfrage ist da</h3>
+      <p id="b-danke-was"></p>
+      <p id="b-danke-post"></p>
+      <button class="box neu" type="button" id="b-neu">Weitere Anfrage</button>
+    </div>
+    <div class="klapp" id="kalender" popover role="dialog" aria-label="Datum wählen">
+      <div class="kal-kopf"><button type="button" data-monat="-1" aria-label="Voriger Monat"><svg aria-hidden="true"><use href="#i-links"/></svg></button><strong id="kal-titel" aria-live="polite"></strong><button type="button" data-monat="1" aria-label="Nächster Monat"><svg aria-hidden="true"><use href="#i-rechts"/></svg></button></div>
+      <table role="grid" aria-labelledby="kal-titel"><thead><tr><th abbr="Montag">Mo</th><th abbr="Dienstag">Di</th><th abbr="Mittwoch">Mi</th><th abbr="Donnerstag">Do</th><th abbr="Freitag" class="fr">Fr</th><th abbr="Samstag" class="sa">Sa</th><th abbr="Sonntag">So</th></tr></thead><tbody></tbody></table>
+      <p class="kal-legende"><span class="fr">Karaoke</span><span class="sa">Buffet</span></p>
+    </div>
+    <div class="klapp" id="uhrzeiten" popover role="dialog" aria-label="Uhrzeit wählen">
+      <strong id="zeit-titel"></strong>
+      <div class="zeiten"></div>
+    </div>
   </div>
 </section>
 </main>
@@ -134,6 +207,8 @@
   <div class="foot-row"><p>Karaoke am Freitag, Buffet am Samstag.<br>Büdericher Str. 26, 41460 Neuss</p>
   <nav aria-label="Rechtliches"><a href="https://www.event-brasserie.de/impressum">Impressum</a><a href="https://www.event-brasserie.de/datenschutz">Datenschutz</a></nav></div>
 </footer>
-<script src="script.js?e08abbcb"></script>
+<script type="application/json" id="res-zeiten">{"tage": {"5": {"von": null, "bis": null, "schritt": 30}, "6": {"von": "19:00", "bis": "24:00", "schritt": 30}}, "geschlossen": [], "monate": 12, "maxPersonen": 200}</script>
+<script src="script.js?575c7273"></script>
+<script src="reservierung.js?55ceb205"></script>
 </body>
 </html>

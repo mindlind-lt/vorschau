@@ -96,30 +96,3 @@ const show = () => {
   $('span', stage).textContent = 'singt ' + (sSong.value.trim() || sSong.placeholder);
 };
 [sName, sSong].forEach(i => i.addEventListener('input', show)); show();
-
-// Datum: nur Freitag und Samstag
-const date = $('#b-date'), hint = $('#b-hint');
-const iso = d => [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-');
-const next = day => { const d = new Date(); d.setDate(d.getDate() + (day - d.getDay() + 7) % 7); return iso(d); };
-date.min = iso(new Date());
-const check = () => {
-  const day = date.value ? new Date(date.value + 'T12:00').getDay() : -1;
-  const bad = day >= 0 && day !== 5 && day !== 6;
-  hint.textContent = day === 5 ? 'Ein Freitag: Karaoke.' : day === 6 ? 'Ein Samstag: Buffet und Live-Musik.' : bad ? 'Bitte wählen Sie einen Freitag oder Samstag.' : 'Freitag ist Karaoke, Samstag ist Buffet.';
-  hint.classList.toggle('bad', bad);
-  date.setCustomValidity(bad ? 'Bitte wählen Sie einen Freitag oder Samstag.' : '');
-  return day;
-};
-date.addEventListener('input', check);
-$('#song-form').addEventListener('submit', e => {
-  e.preventDefault();
-  $('#b-name').value ||= sName.value.trim(); $('#b-song').value = sSong.value.trim(); date.value = next(5); check();
-  $('#reservieren').scrollIntoView(); $('#b-name').focus({ preventScroll: true });
-});
-$('#book-form').addEventListener('submit', e => {
-  e.preventDefault();
-  const day = check(), when = new Date(date.value + 'T12:00').toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-  const song = $('#b-song').value.trim();
-  const body = `Guten Tag,\n\nich möchte einen Tisch reservieren.\n\nAbend: ${when} (${day === 5 ? 'Karaoke' : 'Buffet'})\nGäste: ${$('#b-guests').value}\nName: ${$('#b-name').value.trim()}${song ? `\nLied: ${song}` : ''}\n\nBitte bestätigen Sie mir den Tisch.`;
-  location.href = `mailto:info@event-brasserie.de?subject=${encodeURIComponent('Reservierung ' + when)}&body=${encodeURIComponent(body)}`;
-});
