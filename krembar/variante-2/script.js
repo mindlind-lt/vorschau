@@ -17,24 +17,40 @@ pause.addEventListener('click', () => { halted = !halted; label(); sync(); }); l
 
 // Küche: Abstand zur Mitte steuert Licht und Größe
 const row = $('.teller'), plates = $$('li', row), names = $$('.namen button');
+const prevDish = $('.zurueck'), nextDish = $('.weiter'), wrap = i => (i + plates.length) % plates.length;
+let front = -1, goal = 1, rest;
 const light = () => {
   const mid = row.getBoundingClientRect().left + row.clientWidth / 2;
   let best = 0, min = 9;
   plates.forEach((li, i) => {
-    const r = li.getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - mid) / r.width;
-    li.style.setProperty('--d', clamp(d)); if (d < min) { min = d; best = i; }
+    const r = li.getBoundingClientRect(), s = (r.left + r.width / 2 - mid) / r.width, d = Math.abs(s);
+    li.style.setProperty('--d', clamp(d)); li.style.setProperty('--s', Math.sign(s) * clamp(d)); if (d < min) { min = d; best = i; }
   });
+  // Schnelle Klicks zählen vom Ziel aus, nach dem Stillstand wieder vom Teller in der Mitte
+  clearTimeout(rest); rest = setTimeout(() => { goal = front; }, 160);
+  if (best === front) return;
+  front = best;
   names.forEach((b, i) => b.setAttribute('aria-pressed', i === best));
+  plates.forEach((li, i) => li.classList.toggle('vorn', i === best));
+  [[prevDish, -1], [nextDish, 1]].forEach(([b, o]) => {
+    const n = names[wrap(best + o)].textContent;
+    $('span', b).textContent = n; b.setAttribute('aria-label', b.dataset.w + ': ' + n);
+  });
 };
 const serve = (i, behavior = calm ? 'auto' : 'smooth') => row.scrollTo({ left: plates[i].offsetLeft - row.offsetLeft - (row.clientWidth - plates[i].offsetWidth) / 2, behavior });
-names.forEach((b, i) => b.addEventListener('click', () => serve(i)));
+const go = i => { goal = wrap(i); serve(goal); };
+names.forEach((b, i) => b.addEventListener('click', () => go(i)));
+prevDish.addEventListener('click', () => go(goal - 1));
+nextDish.addEventListener('click', () => go(goal + 1));
+row.addEventListener('keydown', e => { const o = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (o) { e.preventDefault(); go(goal + o); } });
 row.addEventListener('scroll', light, { passive: true });
 addEventListener('resize', light);
 serve(1, 'instant'); light();
-let drag = null;
-row.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') drag = { x: e.clientX, left: row.scrollLeft, moved: false }; });
-addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x; if (Math.abs(dx) > 4) { drag.moved = true; row.classList.add('zieht'); } if (drag.moved) row.scrollLeft = drag.left - dx * 1.4; });
-addEventListener('pointerup', () => { if (drag?.moved) { const i = names.findIndex(b => b.getAttribute('aria-pressed') === 'true'); serve(i); setTimeout(() => row.classList.remove('zieht'), 450); } drag = null; });
+let drag = null, dragged = false;
+plates.forEach((li, i) => li.addEventListener('click', () => { if (!dragged && i !== front) go(i); }));
+row.addEventListener('pointerdown', e => { dragged = false; if (e.pointerType === 'mouse') drag = { x: e.clientX, left: row.scrollLeft, moved: false }; });
+addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x; if (Math.abs(dx) > 4) { drag.moved = dragged = true; row.classList.add('zieht'); } if (drag.moved) row.scrollLeft = drag.left - dx * 1.4; });
+addEventListener('pointerup', () => { if (drag?.moved) { go(front); setTimeout(() => row.classList.remove('zieht'), 450); } drag = null; });
 
 // Scrollszenen
 const hero = $('.hero'), buffet = $('.buffet'), ride = $('.fahrt'), price = $('.preis'), concert = $('.konzert');

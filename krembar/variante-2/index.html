@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#050505">
 <link rel="icon" href="logo/krembar-mark.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/rakkas.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?867ef6ed">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -45,8 +45,12 @@
 
 <section class="kueche" id="kueche" aria-labelledby="h-kueche">
   <h2 id="h-kueche" data-reveal>Die Hauptrollen am Buffet</h2>
-  <ul class="teller" tabindex="0" aria-label="Gerichte, seitlich scrollen"><li id="g-manti"><img src="assets/web/manti.webp" width="1500" height="1200" alt="Manti auf einem blau bemalten Teller im Scheinwerferlicht" loading="lazy" draggable="false"><div><h3>Manti</h3><p>Große Teigtaschen aus dem Dampf, gefüllt mit Fleisch und Zwiebeln. Obendrauf kommt ein Löffel Smetana.</p></div></li><li id="g-plov"><img src="assets/web/plov.webp" width="1500" height="1200" alt="Plov auf einem blau bemalten Teller im Scheinwerferlicht" loading="lazy" draggable="false"><div><h3>Plov</h3><p>Reis, Rindfleisch und Möhren aus dem Kessel, mit ganzen Knoblauchknollen. In Usbekistan das Essen für jeden großen Anlass.</p></div></li><li id="g-beschbarmak"><img src="assets/web/beschbarmak.webp" width="1500" height="1200" alt="Beschbarmak auf einem blau bemalten Teller im Scheinwerferlicht" loading="lazy" draggable="false"><div><h3>Beschbarmak</h3><p>Breite Nudelblätter mit gekochtem Fleisch, Zwiebeln und Brühe. Der Name heißt „fünf Finger“, weil man früher mit der Hand aß.</p></div></li><li id="g-olivier"><img src="assets/web/olivier.webp" width="1500" height="1200" alt="Olivier auf einem blau bemalten Teller im Scheinwerferlicht" loading="lazy" draggable="false"><div><h3>Olivier</h3><p>Kartoffeln, Erbsen, Gurken, Ei und Fleisch in kleinen Würfeln. In vielen Familien beginnt ohne ihn kein Silvester.</p></div></li><li id="g-samsa"><img src="assets/web/samsa.webp" width="1500" height="1200" alt="Samsa auf einem blau bemalten Teller im Scheinwerferlicht" loading="lazy" draggable="false"><div><h3>Samsa</h3><p>Blätterteig mit Lamm und Zwiebeln, im Ofen gebacken und mit Schwarzkümmel bestreut. Heiß essen.</p></div></li></ul>
   <div class="namen" role="group" aria-label="Gericht wählen"><button type="button" data-k="manti" aria-pressed="false">Manti</button><button type="button" data-k="plov" aria-pressed="false">Plov</button><button type="button" data-k="beschbarmak" aria-pressed="false">Beschbarmak</button><button type="button" data-k="olivier" aria-pressed="false">Olivier</button><button type="button" data-k="samsa" aria-pressed="false">Samsa</button></div>
+  <div class="karussell">
+    <ul class="teller" tabindex="0" aria-label="Gerichte, mit den Pfeiltasten blättern"><li id="g-manti"><img src="assets/web/manti.webp" width="1500" height="1200" alt="Manti auf einem blau bemalten Teller im Scheinwerferlicht" loading="lazy" draggable="false"><div><h3>Manti</h3><p>Große Teigtaschen aus dem Dampf, gefüllt mit Fleisch und Zwiebeln. Obendrauf kommt ein Löffel Smetana.</p></div></li><li id="g-plov"><img src="assets/web/plov.webp" width="1500" height="1200" alt="Plov auf einem blau bemalten Teller im Scheinwerferlicht" loading="lazy" draggable="false"><div><h3>Plov</h3><p>Reis, Rindfleisch und Möhren aus dem Kessel, mit ganzen Knoblauchknollen. In Usbekistan das Essen für jeden großen Anlass.</p></div></li><li id="g-beschbarmak"><img src="assets/web/beschbarmak.webp" width="1500" height="1200" alt="Beschbarmak auf einem blau bemalten Teller im Scheinwerferlicht" loading="lazy" draggable="false"><div><h3>Beschbarmak</h3><p>Breite Nudelblätter mit gekochtem Fleisch, Zwiebeln und Brühe. Der Name heißt „fünf Finger“, weil man früher mit der Hand aß.</p></div></li><li id="g-olivier"><img src="assets/web/olivier.webp" width="1500" height="1200" alt="Olivier auf einem blau bemalten Teller im Scheinwerferlicht" loading="lazy" draggable="false"><div><h3>Olivier</h3><p>Kartoffeln, Erbsen, Gurken, Ei und Fleisch in kleinen Würfeln. In vielen Familien beginnt ohne ihn kein Silvester.</p></div></li><li id="g-samsa"><img src="assets/web/samsa.webp" width="1500" height="1200" alt="Samsa auf einem blau bemalten Teller im Scheinwerferlicht" loading="lazy" draggable="false"><div><h3>Samsa</h3><p>Blätterteig mit Lamm und Zwiebeln, im Ofen gebacken und mit Schwarzkümmel bestreut. Heiß essen.</p></div></li></ul>
+    <button class="btn blatt zurueck" type="button" data-w="Vorheriges Gericht"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg><span></span></button>
+    <button class="btn blatt weiter" type="button" data-w="Nächstes Gericht"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg></button>
+  </div>
 </section>
 
 <section class="buffet" id="samstag" aria-labelledby="h-samstag">
@@ -130,6 +134,6 @@
   <div class="foot-row"><p>Karaoke am Freitag, Buffet am Samstag.<br>Büdericher Str. 26, 41460 Neuss</p>
   <nav aria-label="Rechtliches"><a href="https://www.event-brasserie.de/impressum">Impressum</a><a href="https://www.event-brasserie.de/datenschutz">Datenschutz</a></nav></div>
 </footer>
-<script src="script.js"></script>
+<script src="script.js?2c4dcab2"></script>
 </body>
 </html>

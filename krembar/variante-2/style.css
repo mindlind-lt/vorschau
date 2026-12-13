@@ -71,17 +71,28 @@ h2{font-size:var(--gross)}
 /* Küche: Der Teller in der Mitte steht im Licht, die anderen warten im Dunkeln */
 .kueche{padding:clamp(56px,8vw,120px) 0 clamp(72px,10vw,150px)}
 .kueche h2{padding:0 var(--rand)}
-.teller{--w:min(78vw,80svh,900px);display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;padding:clamp(8px,2vw,28px) calc(50% - var(--w)/2) 0;scrollbar-width:none;cursor:grab;overscroll-behavior-x:contain}
+.karussell{--w:min(100vw - 2*var(--rand) - 330px,68svh,900px);position:relative}
+.teller{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 calc(50% - var(--w)/2);scrollbar-width:none;cursor:grab;overscroll-behavior-x:contain}
 .teller::-webkit-scrollbar{display:none}
 .teller.zieht{cursor:grabbing;scroll-snap-type:none}
-.teller li{flex:0 0 var(--w);scroll-snap-align:center;display:grid;justify-items:center}
-.teller img{width:100%;height:auto;aspect-ratio:5/4;object-fit:cover;mix-blend-mode:lighten;scale:calc(1 - var(--d,0)*.3);filter:brightness(calc(1 - var(--d,0)*.72));user-select:none}
+.teller li{flex:0 0 var(--w);scroll-snap-align:center;display:grid;justify-items:center;align-content:start}
+/* --d: Abstand zur Mitte, --s: derselbe mit Vorzeichen, holt die Nachbarn näher heran */
+.teller img{width:100%;height:auto;aspect-ratio:5/4;object-fit:cover;mix-blend-mode:lighten;translate:calc(var(--s,0)*var(--nah,-12%));scale:calc(1 - var(--d,0)*.3);filter:brightness(calc(1 - var(--d,0)*.6));user-select:none}
 .teller li>div{margin-top:-1%;width:min(88vw,31em);text-align:center;translate:0 calc(var(--d,0)*24px);opacity:calc(1 - var(--d,0)*2.4)}
+.teller li:not(.vorn){cursor:pointer}
+.teller:not(.zieht) li:not(.vorn):hover img{filter:brightness(.75)}
 .teller h3{font-size:clamp(2.75rem,5.4vw,5.5rem);margin-bottom:.22em}
-.namen{display:flex;flex-wrap:wrap;justify-content:center;gap:.25rem 1.75rem;padding:clamp(28px,3vw,48px) var(--rand) 0}
-.namen button{background:none;border:0;min-height:44px;padding:0;cursor:pointer;color:var(--asche);font-weight:500;transition:color .2s}
+.teller p{text-wrap:balance}
+.blatt{display:none;position:absolute;top:calc(var(--w)*.5);translate:0 -50%;gap:.7em;padding-inline:1.15em;background:var(--reis);white-space:nowrap}
+.js .blatt{display:inline-flex}
+@media (hover:hover){.blatt:hover{background:var(--safran)}}
+.blatt svg{flex:none;width:24px;fill:none;stroke:currentColor;stroke-width:2.5;transition:translate .3s var(--aus)}
+.zurueck{left:var(--rand)}.weiter{right:var(--rand)}
+.zurueck:hover svg{translate:-4px 0}.weiter:hover svg{translate:4px 0}
+.namen{display:flex;flex-wrap:wrap;gap:.25rem 2rem;padding:clamp(14px,1.6vw,24px) var(--rand) 0}
+.namen button{background:none;border:0;min-height:44px;padding:0;cursor:pointer;color:var(--asche);font-weight:500;font-size:var(--lead);text-decoration:underline 3px #0000;text-underline-offset:.4em;transition:color .2s,text-decoration-color .2s}
 .namen button:hover{color:var(--reis)}
-.namen button[aria-pressed=true]{color:var(--safran)}
+.namen button[aria-pressed=true]{color:var(--safran);text-decoration-color:currentColor}
 
 /* Samstag: Scrollen fährt am Buffet entlang, dann flutet der Lichtkegel das Bild */
 .buffet{position:relative}
@@ -187,8 +198,11 @@ h2[data-reveal]{padding-block:.22em;margin-block:-.22em}
   h2{font-size:clamp(2.5rem,11.5vw,4.5rem)}
   .abend h3{font-size:23vw;line-height:1.16}
   .abend + .abend{margin-top:2.25rem}
-  .teller{--w:94vw}
-  .namen{gap:0 1.25rem}
+  .karussell{--w:min(86vw,62svh);display:grid;grid-template-columns:1fr 1fr;gap:1.25rem 8px}
+  .teller{--nah:-22%;grid-column:1/-1;min-width:0}
+  .blatt{position:static;translate:none;padding-inline:1em}
+  .zurueck{justify-content:flex-start;margin-left:var(--rand)}.weiter{justify-content:flex-end;margin-right:var(--rand)}
+  .namen{gap:0 .95rem}.namen button{font-size:var(--klein)}
   .preis{grid-template-rows:auto 1fr auto}.preis-text{grid-column:1/-1}
   .preis .btn{width:100%}
   .zahl{grid-column:1/-1;align-self:center}
