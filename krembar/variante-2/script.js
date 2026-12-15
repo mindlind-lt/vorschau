@@ -1,3 +1,7 @@
+// Seite startet immer oben: kein Sprung zum Anker aus der Adresse, keine alte Scrollposition
+history.scrollRestoration = 'manual';
+if (location.hash) { history.replaceState(null, '', location.pathname + location.search); scrollTo(0, 0); }
+
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, touch = matchMedia('(pointer: coarse)').matches;
 const clamp = v => Math.min(1, Math.max(0, v));
