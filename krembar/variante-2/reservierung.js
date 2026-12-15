@@ -15,12 +15,15 @@
   const today = () => iso(new Date());
   const last = () => { const d = new Date(); d.setMonth(d.getMonth() + cfg.monate); return iso(d); };
   const min = t => t.split(':').reduce((h, m) => h * 60 + +m, 0);
+  // Ein Abend kann über Mitternacht gehen (bis 02:00): Zeiten danach gehören noch zum gewählten Tag
+  const abend = (s, t) => { const v = min(cfg.tage[day(s).getDay()].von); return min(t) < v ? min(t) + 1440 : min(t); };
   const slots = s => {
     const t = cfg.tage[day(s).getDay()], out = [];
-    if (t?.von && t?.bis) for (let m = min(t.von); m < min(t.bis); m += t.schritt) out.push(String(m / 60 | 0).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'));
+    if (t?.von && t?.bis) for (let m = min(t.von), end = abend(s, t.bis) > m ? abend(s, t.bis) : m; m < end; m += t.schritt) out.push(String((m / 60 | 0) % 24).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'));
     return out;
   };
-  const vorbei = (s, t) => s === today() && min(t) <= new Date().getHours() * 60 + new Date().getMinutes();
+  const vorbei = (s, t) => s === today() && abend(s, t) <= new Date().getHours() * 60 + new Date().getMinutes();
+  const uhr = (s, t) => t + ' Uhr' + (abend(s, t) >= 1440 ? ' (nach Mitternacht)' : '');
   const frei = s => {
     if (s < today() || s > last() || !cfg.tage[day(s).getDay()] || cfg.geschlossen.includes(s)) return false;
     const z = slots(s);
@@ -86,10 +89,11 @@
   times.addEventListener('beforetoggle', e => {
     if (e.newState !== 'open') return;
     $('#zeit-titel').textContent = lang(datum);
-    $('.zeiten', times).replaceChildren(...slots(datum).map(t => {
-      const b = document.createElement('button');
+    $('.zeiten', times).replaceChildren(...slots(datum).flatMap(t => {
+      const b = document.createElement('button'), nacht = abend(datum, t) === 1440 ? [Object.assign(document.createElement('span'), { textContent: 'Nach Mitternacht' })] : [];
       b.type = 'button'; b.textContent = t; b.disabled = vorbei(datum, t); b.setAttribute('aria-pressed', t === zeit);
-      return b;
+      if (abend(datum, t) >= 1440) b.setAttribute('aria-label', t + ' Uhr, nach Mitternacht');
+      return [...nacht, b];
     }));
   });
   times.addEventListener('toggle', e => { if (e.newState === 'open') { place(times, fTime); ($('[aria-pressed=true]', times) || $('.zeiten button:enabled', times))?.focus({ preventScroll: true }); } });
@@ -114,7 +118,7 @@
     info.className = 'abendinfo ' + (fr ? 'fr' : sa ? 'sa' : '');
     info.innerHTML = fr || sa ? `<svg aria-hidden="true"><use href="#i-${fr ? 'mikro' : 'teller'}"/></svg><span></span>` : '<span></span>';
     $('span', info).textContent = fr ? 'Karaoke, Essen bestellen Sie am Tisch.' + (off ? ' Uhrzeit nach Absprache.' : '')
-      : sa ? 'Buffet von 19 bis 24 Uhr, 45 € pro Person, mit Dessert und Live-Musik.' : 'Freitag ist Karaoke, Samstag ist Buffet.';
+      : sa ? 'Buffet von 19 bis 2 Uhr nachts, 45 € pro Person, mit Dessert und Live-Musik.' : 'Freitag ist Karaoke, Samstag ist Buffet.';
     // Ein Lied gibt es nur am Karaoke-Abend, beim Zurückwechseln steht es wieder da
     if (fr) song.value ||= lied; else { lied = song.value || lied; song.value = ''; }
     song.disabled = !fr; song.placeholder = fr ? 'Titel oder Interpret' : 'Nur freitags';
@@ -191,7 +195,7 @@
     laden(false);
   });
   const fertig = (d, post) => {
-    $('#b-danke-was').textContent = `${lang(d.datum)}${d.zeit ? ', ' + d.zeit + ' Uhr' : ''}, ${d.personen === 1 ? 'eine Person' : d.personen + ' Personen'}. Ihr Tisch ist noch nicht fest: Wir prüfen den Abend und melden uns bei Ihnen.`;
+    $('#b-danke-was').textContent = `${lang(d.datum)}${d.zeit ? ', ' + uhr(d.datum, d.zeit) : ''}, ${d.personen === 1 ? 'eine Person' : d.personen + ' Personen'}. Ihr Tisch ist noch nicht fest: Wir prüfen den Abend und melden uns bei Ihnen.`;
     $('#b-danke-post').textContent = post ? `Eine Eingangsbestätigung geht an ${d.email}.` : `Die Eingangsbestätigung an ${d.email} konnten wir nicht senden. Ihre Anfrage haben wir trotzdem.`;
     danke.style.minHeight = innerWidth > 820 ? form.offsetHeight + 'px' : '';
     form.hidden = true; danke.hidden = false; danke.focus({ preventScroll: true });

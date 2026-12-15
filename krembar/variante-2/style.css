@@ -262,6 +262,7 @@ button.box:disabled>svg,.box:has(>:disabled)>svg{color:#8A8074}
 .kal-legende .sa::before{background:#8A5A0C}
 .klapp>strong{display:block;padding:2px 2px 12px;font-weight:600}
 .zeiten{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.zeiten span{grid-column:1/-1;padding:6px 2px 0;font-size:.875rem;color:var(--asche)}
 .zeiten button{height:44px;background:#2A231D;font-weight:500}
 .zeiten button:hover{background:var(--reis);color:var(--kessel)}
 .zeiten button[aria-pressed=true]{background:var(--safran);color:var(--kessel);font-weight:600}
