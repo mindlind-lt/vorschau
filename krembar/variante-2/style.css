@@ -4,8 +4,8 @@
   --kessel:#050505;      /* Schwarz der Bilder, darum gehen Foto und Seite ineinander über */
   --reis:#F4ECDF;
   --asche:#B9AFA1;
-  --safran:#F5A623;
-  --glasur:#0C3F57;      /* Glasur der Teller */
+  --rosa:#F59AB5;
+  --glasur:#0C3F57;      /* Blau für den Freitag und die Räume */
   --glasur-hell:#A9D6DC;
   --rand:clamp(20px,4vw,64px);
   --aus:cubic-bezier(.16,1,.3,1);
@@ -13,7 +13,7 @@
   --mittel:clamp(1.75rem,1.3rem + 1.9vw,3rem); --gross:clamp(2.5rem,6.4vw,6.5rem);
 }
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;background:var(--kessel);color-scheme:dark;scrollbar-color:var(--safran) var(--kessel);-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;background:var(--kessel);color-scheme:dark;scrollbar-color:var(--rosa) var(--kessel);-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--kessel);color:var(--reis);font:400 var(--text)/1.55 "Golos",sans-serif;-webkit-font-smoothing:antialiased}
 main{overflow-x:clip}
 h1,h2,h3,p,ul,dl,dd,figure{margin:0;padding:0}
@@ -21,27 +21,29 @@ ul{list-style:none}
 img,svg,video{display:block;max-width:100%}
 a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
 button,input{font:inherit;color:inherit}
-::selection{background:var(--safran);color:var(--kessel)}
-:focus-visible{outline:3px solid var(--safran);outline-offset:4px}
+::selection{background:var(--rosa);color:var(--kessel)}
+:focus-visible{outline:3px solid var(--rosa);outline-offset:4px}
 h1,h2,h3,.zahl,.m,.name b{font-family:"Rakkas",serif;font-weight:400;line-height:1;letter-spacing:-.01em;text-wrap:balance}
 h2{font-size:var(--gross)}
 .lead{font-size:var(--lead);line-height:1.45;max-width:34em;text-wrap:pretty}
-.skip{position:fixed;left:var(--rand);top:-100px;z-index:50;background:var(--safran);color:var(--kessel);padding:.75em 1.25em}
+.skip{position:fixed;left:var(--rand);top:-100px;z-index:50;background:var(--rosa);color:var(--kessel);padding:.75em 1.25em}
 .skip:focus{top:12px}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:.7em 1.6em;background:var(--safran);color:var(--kessel);border:0;font-weight:600;font-size:var(--klein);line-height:1.2;text-decoration:none;text-align:center;cursor:pointer;transition:background .25s,color .25s,transform .25s var(--aus)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:.7em 1.6em;background:var(--rosa);color:var(--kessel);border:0;font-weight:600;font-size:var(--klein);line-height:1.2;text-decoration:none;text-align:center;cursor:pointer;transition:background .25s,color .25s,transform .25s var(--aus)}
 .btn:hover{background:var(--reis)}
 .btn:active{transform:scale(.97)}
 .btn-small{min-height:46px;padding:.5em 1.2em}
 .btn-dunkel{background:var(--kessel);color:var(--reis)}
 .btn-dunkel:hover{background:var(--glasur);color:var(--reis)}
+.btn-still{background:#2A231D;color:var(--reis)}
+.btn-still:hover{color:var(--kessel)}
 
 .top{position:absolute;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:2rem;padding:1.25rem var(--rand)}
 .brand{margin-right:auto}
 .brand svg{height:clamp(34px,3.2vw,46px);width:auto;fill:var(--reis)}
 .top nav{display:flex;gap:1.75rem}
 .top nav a{text-decoration:none;font-weight:500;font-size:var(--klein);padding:.5em 0;transition:color .2s}
-.top nav a:hover{color:var(--safran)}
+.top nav a:hover{color:var(--rosa)}
 
 /* Hero: Der Dampf liegt per Screen-Blend über der Überschrift */
 .hero{position:relative;height:100svh;min-height:600px;overflow:hidden;isolation:isolate;background:var(--kessel)}
@@ -65,7 +67,7 @@ h2{font-size:var(--gross)}
 .abende .statement + .abend{margin-top:clamp(32px,5vw,80px)}
 .abend h3{grid-column:1/8;font-size:clamp(4rem,13.6vw,14rem);line-height:1.14;padding-bottom:.1em;letter-spacing:-.03em;transition:translate .6s var(--aus)}
 .abend p{grid-column:8/-1;font-size:var(--lead);line-height:1.45}
-.abend:hover,.abend:focus-visible{color:var(--safran)}
+.abend:hover,.abend:focus-visible{color:var(--rosa)}
 .abend:hover h3{translate:.12em 0}
 
 /* Küche: Der Teller in der Mitte steht im Licht, die anderen warten im Dunkeln */
@@ -88,11 +90,11 @@ h2{font-size:var(--gross)}
 .js .blatt{display:flex}
 .blatt svg{flex:none;width:1.5em;overflow:visible;fill:none;stroke:currentColor;stroke-width:2;transition:translate .35s var(--aus)}
 .zurueck{left:max(var(--rand),50% - var(--w)*.88 - 6.5rem)}.weiter{right:max(var(--rand),50% - var(--w)*.88 - 6.5rem)}
-@media (hover:hover){.blatt:hover{color:var(--safran)}.zurueck:hover svg{translate:-6px 0}.weiter:hover svg{translate:6px 0}}
+@media (hover:hover){.blatt:hover{color:var(--rosa)}.zurueck:hover svg{translate:-6px 0}.weiter:hover svg{translate:6px 0}}
 .namen{display:flex;flex-wrap:wrap;gap:.25rem 2rem;padding:clamp(14px,1.6vw,24px) var(--rand) 0}
 .namen button{background:none;border:0;min-height:44px;padding:0;cursor:pointer;color:var(--asche);font-weight:500;font-size:var(--lead);text-decoration:underline 3px #0000;text-underline-offset:.4em;transition:color .2s,text-decoration-color .2s}
 .namen button:hover{color:var(--reis)}
-.namen button[aria-pressed=true]{color:var(--safran);text-decoration-color:currentColor}
+.namen button[aria-pressed=true]{color:var(--rosa);text-decoration-color:currentColor}
 
 /* Samstag: Scrollen fährt am Buffet entlang, dann flutet der Lichtkegel das Bild */
 .buffet{position:relative}
@@ -102,7 +104,7 @@ h2{font-size:var(--gross)}
 .fahrt-text h2{grid-column:1/9}
 .fahrt-text .lead{grid-column:9/-1;padding-bottom:.4em}
 .fahrt{object-position:50% 100%}
-.preis{position:absolute;inset:0;background:var(--safran);color:var(--kessel);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;grid-template-rows:auto 1fr;padding:clamp(88px,12svh,130px) var(--rand) clamp(32px,6svh,72px)}
+.preis{position:absolute;inset:0;background:var(--rosa);color:var(--kessel);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;grid-template-rows:auto 1fr;padding:clamp(88px,12svh,130px) var(--rand) clamp(32px,6svh,72px)}
 .preis h3{grid-column:1/-1;font-size:var(--gross)}
 .zahl{grid-column:1/10;align-self:end;font-size:min(31vw,55svh,110svh - 460px);line-height:.9;letter-spacing:.02em;word-spacing:-.1em;white-space:nowrap}
 .preis-text{grid-column:9/-1;align-self:end;font-size:var(--lead);line-height:1.4;font-weight:500}
@@ -123,16 +125,17 @@ h2{font-size:var(--gross)}
 .konzert h2{grid-column:1/8}
 .konzert .lead{grid-column:8/-1}
 
-/* Freitag: Der Name des Gastes steht hinter dem Mikrofon, der Dunst liegt darüber */
+/* Freitag: Das Licht sucht einen Namen aus, er steht hinter dem Mikrofon und der Dunst liegt darüber */
 .freitag{margin-top:clamp(40px,6vw,96px)}
 .freitag h2{position:absolute;z-index:3;left:var(--rand);top:clamp(28px,6svh,72px);width:min(37vw,8em);font-size:clamp(2.5rem,5vw,5.25rem)}
 .dunst{z-index:2;mix-blend-mode:screen;pointer-events:none}
-.name{position:absolute;z-index:1;inset:27svh 0 auto;text-align:center;color:var(--safran)}
+.name{position:absolute;z-index:1;inset:27svh 0 auto;text-align:center;color:var(--rosa)}
 .name b{display:block;font-size:min(calc(140vw/var(--n,4)),44svh);line-height:.86;letter-spacing:-.03em}
-.name span{display:block;margin-top:.5em;font-size:var(--mittel);line-height:1.1;color:var(--reis)}
-#song-form{position:absolute;z-index:3;inset:auto var(--rand) clamp(28px,5svh,56px);display:grid;grid-template-columns:1fr 1.4fr auto;gap:16px;align-items:end}
+.name span{display:block;margin-top:.5em;padding-inline:var(--rand);text-wrap:balance;font-size:var(--mittel);line-height:1.1;color:var(--reis)}
+#los-form{position:absolute;z-index:3;inset:auto var(--rand) clamp(24px,4svh,44px);display:grid;grid-template-columns:1fr minmax(13.5em,auto) auto;gap:14px 16px;align-items:end}
+#los-form p{grid-column:1/-1;font-size:var(--klein);color:var(--reis)}
 label{display:grid;gap:.4em;font-weight:500;font-size:var(--klein)}
-input{width:100%;min-height:56px;padding:.6em 1em;border:0;border-radius:0;background:var(--reis);color:var(--kessel);caret-color:#9B5A00;color-scheme:light;font-size:1.0625rem}
+input{width:100%;min-height:56px;padding:.6em 1em;border:0;border-radius:0;background:var(--reis);color:var(--kessel);caret-color:#A12A55;color-scheme:light;font-size:1.0625rem}
 input::placeholder{color:#6B6257;opacity:1}
 
 .terrasse{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:clamp(28px,3.5vw,56px);align-items:end;padding:clamp(80px,12vw,190px) var(--rand) clamp(80px,11vw,170px)}
@@ -157,7 +160,7 @@ details[open]{background:var(--glasur)}
 summary{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding:1.15rem 1.5rem;cursor:pointer;list-style:none}
 summary::-webkit-details-marker{display:none}
 summary h3{font:600 var(--lead)/1.3 "Golos",sans-serif;letter-spacing:0}
-summary:hover h3{color:var(--safran)}
+summary:hover h3{color:var(--rosa)}
 summary i{flex:none;width:18px;height:18px;position:relative}
 summary i::before,summary i::after{content:"";position:absolute;background:currentColor;left:0;top:8px;width:18px;height:2px;transition:rotate .35s var(--aus)}
 summary i::after{rotate:90deg}
@@ -182,40 +185,40 @@ details p{padding:0 1.5rem 1.5rem;max-width:38em}
 button.box{cursor:pointer;font-weight:500}
 button.box span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .leer{color:var(--asche);font-weight:400}
-.box input,.box textarea{flex:1;min-width:0;width:100%;min-height:48px;padding:0;border:0;background:none;color:var(--reis);caret-color:var(--safran);color-scheme:dark;font:400 1rem/1.4 "Golos",sans-serif;outline:0}
+.box input,.box textarea{flex:1;min-width:0;width:100%;min-height:48px;padding:0;border:0;background:none;color:var(--reis);caret-color:var(--rosa);color-scheme:dark;font:400 1rem/1.4 "Golos",sans-serif;outline:0}
 .box textarea{resize:none;padding:13px 0;field-sizing:content;max-height:9.5em}
 .box :is(input,textarea)::placeholder{color:#A0968A}
 .box :is(input,textarea):-webkit-autofill{-webkit-text-fill-color:var(--reis);transition:background-color 99999s}
 .box:hover{border-color:var(--reis)}
 .box:hover>svg{color:var(--reis)}
-.box:focus-within,button.box:focus-visible,button.box[aria-expanded=true]{border-color:var(--safran);box-shadow:0 0 0 3px #F5A62340;outline:0}
-.box:focus-within>svg,button.box[aria-expanded=true]>svg{color:var(--safran)}
+.box:focus-within,button.box:focus-visible,button.box[aria-expanded=true]{border-color:var(--rosa);box-shadow:0 0 0 3px #F59AB540;outline:0}
+.box:focus-within>svg,button.box[aria-expanded=true]>svg{color:var(--rosa)}
 button.box:disabled,.box:has(>:is(input,textarea):disabled){border-color:var(--still);background:none;color:var(--asche);cursor:not-allowed}
 button.box:disabled>svg,.box:has(>:disabled)>svg{color:#8A8074}
 .box :disabled{cursor:not-allowed}
-.falsch .box{border-color:#FF9478}
-.err{font-size:.875rem;line-height:1.35;color:#FFA890}
+.falsch .box{border-color:#FF7350}
+.err{font-size:.875rem;line-height:1.35;color:#FF9F84}
 .err:empty{display:none}
 .stufe{padding:0 5px;gap:0}
 .stufe input{text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
 .stufe button{display:grid;place-items:center;flex:none;width:44px;height:40px;padding:0;border:0;border-radius:5px;background:#2A231D;color:var(--reis);cursor:pointer;transition:background .2s,color .2s,scale .2s var(--aus)}
-.stufe button:hover{background:var(--safran);color:var(--kessel)}
+.stufe button:hover{background:var(--rosa);color:var(--kessel)}
 .stufe button:active{scale:.92}
 .stufe button:disabled{background:none;color:#6E655A;cursor:not-allowed}
 .abendinfo{grid-column:1/-1;display:flex;align-items:center;gap:10px;min-height:44px;padding:.5rem 14px;border-radius:8px;background:#14100D;color:var(--asche);font-size:.9375rem;line-height:1.35;transition:background .35s,color .35s}
 .abendinfo span{animation:ein .45s var(--aus)}
 .abendinfo.fr{background:var(--glasur);color:var(--reis)}
-.abendinfo.sa{background:#4A3006;color:#FFE3B0}
+.abendinfo.sa{background:#4A1528;color:#FFDDE6}
 @keyframes ein{from{opacity:0;translate:0 6px}}
 .extra{grid-column:1/-1}
 .extra-auf{display:flex;align-items:center;gap:10px;min-height:44px;padding:0;border:0;background:none;cursor:pointer;font-size:1rem;font-weight:500;text-align:left;transition:color .2s}
-.extra-auf:hover{color:var(--safran)}
-.extra-auf svg{color:var(--safran);transition:rotate .35s var(--aus)}
+.extra-auf:hover{color:var(--rosa)}
+.extra-auf svg{color:var(--rosa);transition:rotate .35s var(--aus)}
 .offen .extra-auf svg{rotate:45deg}
 .extra-inhalt{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .35s var(--aus),visibility 0s .35s}
 .offen .extra-inhalt{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .35s var(--aus),visibility 0s}
 /* Die 4px Luft lassen den Fokusring innerhalb des beschnittenen Kastens stehen */
-.extra-inhalt>div{overflow:hidden;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 -4px;padding-inline:4px}
+.extra-inhalt>div{overflow:hidden;margin:0 -4px;padding-inline:4px}
 .offen .extra-inhalt>div{padding-block:6px 4px}
 .falle{position:absolute;left:-9999px}
 .panne{grid-column:1/-1;display:grid;gap:.15rem;padding:.8rem 14px;border-radius:8px;background:#4B1A10;color:#FFE1D8;font-size:.9375rem;line-height:1.45;animation:ein .35s var(--aus)}
@@ -232,7 +235,7 @@ button.box:disabled>svg,.box:has(>:disabled)>svg{color:#8A8074}
 .danke>*{animation:ein .6s var(--aus) both}
 .danke h3{font-size:clamp(2rem,3.2vw,3rem)}
 .danke p{max-width:32em}
-.danke>svg{width:56px;fill:none;stroke:var(--safran);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.danke>svg{width:56px;fill:none;stroke:var(--rosa);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .danke path{stroke-dasharray:32;animation:haken .5s .25s var(--aus) both}
 @keyframes haken{from{stroke-dashoffset:32}to{stroke-dashoffset:0}}
 .neu{width:auto;margin-top:.5rem;padding-inline:1.25rem}
@@ -248,27 +251,27 @@ button.box:disabled>svg,.box:has(>:disabled)>svg{color:#8A8074}
 .kal-kopf button:disabled{color:#5F574D;background:none;cursor:not-allowed}
 .klapp table{width:100%;table-layout:fixed;border-spacing:3px;border-collapse:separate}
 .klapp th{height:30px;font-size:.8125rem;font-weight:500;color:var(--asche)}
-.klapp th.fr{color:var(--glasur-hell)}.klapp th.sa{color:var(--safran)}
+.klapp th.fr{color:var(--glasur-hell)}.klapp th.sa{color:var(--rosa)}
 .klapp td{padding:0}
 .klapp td button{width:100%;height:40px;font-size:.9375rem}
 .klapp td button[aria-disabled]{color:#7B7266;cursor:not-allowed}
 .klapp td button.fr{background:var(--glasur);font-weight:600}
-.klapp td button.sa{background:#4A3006;color:#FFD58C;font-weight:600}
+.klapp td button.sa{background:#4A1528;color:#FFC4D4;font-weight:600}
 .klapp td button:is(.fr,.sa):hover{background:var(--reis);color:var(--kessel)}
-.klapp td[aria-selected] button.fr,.klapp td[aria-selected] button.sa{background:var(--safran);color:var(--kessel)}
+.klapp td[aria-selected] button.fr,.klapp td[aria-selected] button.sa{background:var(--rosa);color:var(--kessel)}
 .klapp td button[aria-current]{text-decoration:underline 2px;text-underline-offset:4px}
 .kal-legende{display:flex;gap:1.25rem;padding:10px 4px 0;font-size:.875rem;color:var(--asche)}
 .kal-legende span::before{content:"";display:inline-block;width:12px;height:12px;margin-right:.5em;border-radius:3px;background:var(--glasur);vertical-align:-1px}
-.kal-legende .sa::before{background:#8A5A0C}
+.kal-legende .sa::before{background:#A33F63}
 .klapp>strong{display:block;padding:2px 2px 12px;font-weight:600}
 .zeiten{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .zeiten span{grid-column:1/-1;padding:6px 2px 0;font-size:.875rem;color:var(--asche)}
 .zeiten button{height:44px;background:#2A231D;font-weight:500}
 .zeiten button:hover{background:var(--reis);color:var(--kessel)}
-.zeiten button[aria-pressed=true]{background:var(--safran);color:var(--kessel);font-weight:600}
+.zeiten button[aria-pressed=true]{background:var(--rosa);color:var(--kessel);font-weight:600}
 .zeiten button:disabled{background:none;color:#7B7266;text-decoration:line-through;cursor:not-allowed}
 
-footer{background:var(--safran);color:var(--kessel);padding:clamp(56px,7vw,110px) var(--rand) 2.5rem}
+footer{background:var(--rosa);color:var(--kessel);padding:clamp(56px,7vw,110px) var(--rand) 2.5rem}
 .foot-logo{width:100%;height:auto;fill:var(--kessel)}
 .foot-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1.5rem 3rem;margin-top:clamp(40px,5vw,80px);font-weight:500}
 .foot-row nav{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem}
@@ -306,8 +309,8 @@ h2[data-reveal]{padding-block:.22em;margin-block:-.22em}
   .konzert div{background:linear-gradient(#0000,#050505 42%)}
   .freitag h2{width:auto;font-size:11.5vw}
   .name{inset:29svh 0 auto}
-  .dunst{inset:15svh 0 auto;height:60%;-webkit-mask:linear-gradient(#0000,#000 14%,#000 80%,#0000);mask:linear-gradient(#0000,#000 14%,#000 80%,#0000)}
-  #song-form{grid-template-columns:1fr}
+  .dunst{inset:15svh 0 auto;height:60%;-webkit-mask:linear-gradient(#0000,#000 14%,#000 58%,#0000 84%);mask:linear-gradient(#0000,#000 14%,#000 58%,#0000 84%)}
+  #los-form{grid-template-columns:1fr;gap:12px}
   .terrasse img{height:88vw;object-position:58% 80%}
   .raeume dl{grid-template-columns:1fr;gap:2.75rem}
   .raeume dd:last-child{min-height:0}
@@ -322,7 +325,6 @@ h2[data-reveal]{padding-block:.22em;margin-block:-.22em}
   .res{gap:13px 12px}
   .res .box:not(.stufe){padding-inline:12px;gap:8px}
   .res .leer{font-size:.9375rem}
-  .extra-inhalt>div{grid-template-columns:1fr}
   .klapp{position:fixed;inset:auto 0 0!important;width:100%;max-width:none;padding:16px 16px calc(20px + env(safe-area-inset-bottom));border-width:1px 0 0;border-radius:16px 16px 0 0;translate:0 24px}
   @starting-style{.klapp:popover-open{translate:0 24px}}
   .klapp::backdrop{background:#000a}

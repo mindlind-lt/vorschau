@@ -91,12 +91,32 @@ else {
   addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); draw(); seek();
 }
 
-// Karaoke: Name und Lied stehen sofort auf der Bühne
-const sName = $('#s-name'), sSong = $('#s-song'), stage = $('.name');
-const show = () => {
-  const n = sName.value.trim() || sName.placeholder;
-  $('b', stage).textContent = n;
-  stage.style.setProperty('--n', Math.max(4, n.length));
-  $('span', stage).textContent = 'singt ' + (sSong.value.trim() || sSong.placeholder);
-};
-[sName, sSong].forEach(i => i.addEventListener('input', show)); show();
+// Karaoke: Das Licht sucht aus, wer zuerst singt. Auf die Liste kommt man erst am Abend in der Bar
+{
+  const wer = $('#s-wer'), stage = $('.name'), haze = $('.dunst'), los = $('#los-form');
+  let dran = '', busy = false;
+  const namen = () => {
+    const t = wer.value.trim() || wer.placeholder, trenn = /\s*[,;&+]\s*|\s+und\s+/i;
+    return [...new Set(t.split(trenn.test(t) ? trenn : /\s+/).map(n => n.trim().slice(0, 22)).filter(Boolean))];
+  };
+  const eins = a => a[Math.random() * a.length | 0];
+  const zeig = (n, was) => { $('b', stage).textContent = n; stage.style.setProperty('--n', Math.max(4, n.length)); $('span', stage).textContent = was; };
+  los.addEventListener('submit', async e => {
+    e.preventDefault(); if (busy) return; busy = true;
+    const alle = namen(), erster = eins(alle.filter(n => n !== dran)) || alle[0], zweiter = eins(alle.filter(n => n !== erster));
+    if (!calm && alle.length > 1) {
+      stage.setAttribute('aria-busy', 'true');
+      for (let i = 0, k = alle.indexOf(erster) + 1; i < 11; i++) {
+        zeig(alle[(k + i) % alle.length], '\u00a0');
+        $('b', stage).animate({ translate: ['0 -.1em', '0 0'] }, { duration: 140, easing: 'ease-out' });
+        await new Promise(r => setTimeout(r, 150 + i * i * 2.6));
+      }
+    }
+    dran = erster; zeig(erster, zweiter ? `singt zuerst, ${zweiter} sucht das Lied aus` : 'singt zuerst'); stage.removeAttribute('aria-busy');
+    if (!calm) {
+      const o = { duration: 900, easing: 'cubic-bezier(.16,1,.3,1)' };
+      $('b', stage).animate({ scale: ['.92', '1'] }, o); haze.animate({ filter: ['brightness(1.9)', 'brightness(1)'] }, o);
+    }
+    $('button', los).textContent = 'Noch einmal'; busy = false;
+  });
+}

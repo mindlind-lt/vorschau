@@ -1,10 +1,10 @@
 // Reservierungsanfrage. Öffnungstage und Uhrzeiten stehen in zeiten.json, anfrage.php prüft dieselbe Datei
 {
   const cfg = JSON.parse($('#res-zeiten').textContent);
-  const form = $('#book-form'), info = $('#b-hint'), song = $('#b-song'), wish = $('#b-wish'), guests = $('#b-guests');
+  const form = $('#book-form'), info = $('#b-hint'), wish = $('#b-wish'), guests = $('#b-guests');
   const cal = $('#kalender'), times = $('#uhrzeiten'), fDate = $('#b-date'), fTime = $('#b-time');
   const send = $('.senden', form), panne = $('#b-panne'), danke = $('#b-danke'), extra = $('#b-extra');
-  let datum = '', zeit = '', lied = '', busy = false, since = Date.now();
+  let datum = '', zeit = '', busy = false, since = Date.now();
 
   // Datum als JJJJ-MM-TT, gerechnet wird mittags, damit die Zeitumstellung keinen Tag verschiebt
   const iso = d => [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-');
@@ -119,9 +119,6 @@
     info.innerHTML = fr || sa ? `<svg aria-hidden="true"><use href="#i-${fr ? 'mikro' : 'teller'}"/></svg><span></span>` : '<span></span>';
     $('span', info).textContent = fr ? 'Karaoke, Essen bestellen Sie am Tisch.' + (off ? ' Uhrzeit nach Absprache.' : '')
       : sa ? 'Buffet von 19 bis 2 Uhr nachts, 45 € pro Person, mit Dessert und Live-Musik.' : 'Freitag ist Karaoke, Samstag ist Buffet.';
-    // Ein Lied gibt es nur am Karaoke-Abend, beim Zurückwechseln steht es wieder da
-    if (fr) song.value ||= lied; else { lied = song.value || lied; song.value = ''; }
-    song.disabled = !fr; song.placeholder = fr ? 'Titel oder Interpret' : 'Nur freitags';
   };
 
   // Personen
@@ -157,9 +154,9 @@
     return e;
   };
   const zeigen = e => {
-    ['datum', 'zeit', 'name', 'personen', 'email', 'telefon', 'lied', 'wunsch'].forEach(f => fehler(f, e[f]));
+    ['datum', 'zeit', 'name', 'personen', 'email', 'telefon', 'wunsch'].forEach(f => fehler(f, e[f]));
     const f = Object.keys(e).find(control);
-    if (e.lied || e.wunsch) open(true);
+    if (e.wunsch) open(true);
     if (f) control(f).focus();
   };
   form.addEventListener('input', e => { const f = e.target.closest('[data-f]'); if (f) fehler(f.dataset.f); });
@@ -182,7 +179,7 @@
     if (location.hostname.endsWith('.github.io')) return pech('Das ist eine Vorschau. Hier wird noch nichts gesendet.');
     const v = form.elements, data = {
       datum, zeit, personen: count(), name: v.name.value.trim(), email: v.email.value.trim(), telefon: v.telefon.value.trim(),
-      lied: song.disabled ? '' : song.value.trim(), wunsch: wish.value.trim(), adresse2: v.adresse2.value, dauer: Date.now() - since,
+      wunsch: wish.value.trim(), adresse2: v.adresse2.value, dauer: Date.now() - since,
     };
     laden(true);
     try {
@@ -202,17 +199,14 @@
     if (danke.getBoundingClientRect().top < 0) danke.scrollIntoView({ block: 'center' });
   };
   $('#b-neu').addEventListener('click', () => {
-    setDate(''); wish.value = lied = ''; open(false); since = Date.now();
+    setDate(''); wish.value = ''; open(false); since = Date.now();
     danke.hidden = true; form.hidden = false; fDate.focus();
   });
 
-  // Die Karaoke-Bühne weiter oben füllt die Maske vor
-  $('#song-form').addEventListener('submit', e => {
-    e.preventDefault();
+  // Der Knopf auf der Karaoke-Bühne stellt den nächsten freien Freitag ein, den Sprung macht der Link selbst
+  $('#b-freitag').addEventListener('click', () => {
     let s = today(); while (s < last() && !(art(s) === 'fr' && frei(s))) s = plus(s, 1);
-    danke.hidden = true; form.hidden = false;
-    $('#b-name').value ||= sName.value.trim(); setDate(s); song.value = sSong.value.trim(); if (song.value) open(true);
-    $('#reservieren').scrollIntoView(); $('#b-name').focus({ preventScroll: true });
+    danke.hidden = true; form.hidden = false; setDate(s);
   });
 
   setDate(''); setGuests(2);
