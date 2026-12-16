@@ -4,15 +4,15 @@
 <meta name="description" content="Festsaal in einer ehemaligen Lackfabrik in Neuss: 600 m² für Hochzeiten, Firmenfeiern und private Feste mit 30 bis 400 Gästen. Mit Buffet, Menü oder nur der Saal.">
 <link rel="icon" href="b/fabrik-zeichen.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://api.fontshare.com"><link rel="preload" as="image" href="b/rose.webp">
-<link rel="stylesheet" href="stil.css"></head>
+<link rel="stylesheet" href="stil.css?v=2"></head>
 <body>
 <video id="film" src="b/rose.mp4" poster="b/rose.webp" muted loop autoplay playsinline aria-hidden="true" tabindex="-1"></video>
 <a class="sprung knopf" href="#anfrage">Direkt zur Anfrage</a>
 <header class="kopf"><a class="logo" href="#top" aria-label="Fabrik, zum Seitenanfang"></a>
-<nav aria-label="Hauptmenü"><a href="#hochzeiten">Hochzeiten</a><a href="#firmen">Firmenfeiern</a><a href="#saal">Der Saal</a><a href="#essen">Essen</a></nav>
+<nav aria-label="Hauptmenü"><a href="#hochzeiten">Hochzeiten</a><a href="#essen">Essen</a><a href="#anlaesse">Firmen und Feste</a><a href="#saal">Der Saal</a></nav>
 <a class="ruf" href="tel:+4921313666772">02131 366 67 72</a><button class="menue" type="button" aria-haspopup="dialog">Menü</button></header>
 <dialog id="menue" aria-label="Menü"><div><span class="logo"></span><button type="button" class="knopfzu">Schließen</button></div>
-<ul><li><a href="#hochzeiten">Hochzeiten</a></li><li><a href="#firmen">Firmenfeiern</a></li><li><a href="#saal">Der Saal</a></li><li><a href="#essen">Essen</a></li><li><a href="#anfrage">Termin anfragen</a></li></ul>
+<ul><li><a href="#hochzeiten">Hochzeiten</a></li><li><a href="#essen">Essen</a></li><li><a href="#anlaesse">Firmen und Feste</a></li><li><a href="#saal">Der Saal</a></li><li><a href="#anfrage">Termin anfragen</a></li></ul>
 <p><a href="tel:+4921313666772">02131 366 67 72</a><a href="mailto:info@fabrik-eventlocation.de">info@fabrik-eventlocation.de</a></p></dialog>
 
 <main id="top">
@@ -25,70 +25,90 @@
     <dl class="zahlen"><div><dt>30 bis 400 Gäste</dt><dd>je nach Anlass und Bestuhlung</dd></div><div><dt>250 am Tisch</dt><dd>mit Platz für das Buffet</dd></div><div><dt>Bühne</dt><dd>mit Licht- und Tontechnik</dd></div><div><dt>Parkplätze</dt><dd>kostenlos direkt vor dem Haus</dd></div></dl></div>
 </div></section>
 
-<section class="farbe" id="farbe">
-  <div class="reihe"><h2 class="da">Welche Farbe hat Ihr Fest?</h2><p class="da" style="--v:.1s">Wählen Sie einen Lack. Daneben steht ein Tisch, den wir in dieser Farbe eingedeckt haben.</p></div>
-  <div class="paar"><div><img class="ersatz" src="b/rose.webp" alt=""><canvas data-lack="farbe" aria-hidden="true"></canvas></div>
-    <div id="tischbild"><img src="b/salbei.webp" width="1200" height="1800" alt="Tisch mit Eukalyptus, Kerzen und silbernem Leuchter" loading="lazy"></div></div>
-  <div class="karte" role="group" aria-label="Lackfarbe wählen">
-    <button type="button" data-farbe="salbei" aria-pressed="true" style="--f:#9AAA8E;--a:#3d0f18"><b>Salbei</b><span>Eukalyptus in kleinen Vasen, dazu Kerzen im silbernen Leuchter</span></button>
-    <button type="button" data-farbe="bordeaux" aria-pressed="false" style="--f:#5A1923;--a:#F9F6F0"><b>Bordeaux</b><span>Dunkelrote Hortensien auf einem schwarzen Läufer</span></button>
-    <button type="button" data-farbe="sand" aria-pressed="false" style="--f:#D5BC99;--a:#3d0f18"><b>Sand</b><span>Pampasgras über dem Tisch, Leinen und geflochtene Platzteller</span></button></div>
-  <div class="stimme"><h2 class="da">Ein Gast über unsere Dekoration</h2><blockquote class="da" style="--v:.1s"><p>„Absolut verblüffend, was hier das Team mit Deko und Raumgestaltung auf die Beine stellt. Das eine Mal war es eine Hochzeit und das andere Mal ein Firmenevent: nicht wieder zu erkennen!“</p><footer>Benjamin B., Google-Rezension</footer></blockquote></div>
+<section class="farbe" id="farbe" aria-labelledby="farbe-h">
+  <div class="buehne" id="tischbild"><img src="b/tisch-rose.webp" width="2400" height="1350" alt="Runder Tisch mit roséfarbenem Leinen, Rosen und Kerzen im Saal der Fabrik"></div>
+  <div class="farbtitel"><h2 id="farbe-h" class="da">Welche Farbe hat Ihr Fest?</h2><p class="da" style="--v:.1s">Wählen Sie eine Farbe, wir decken den Tisch um.</p></div>
+  <div class="papier farbwahl da" style="--v:.2s"><div class="toene" role="group" aria-label="Farbe wählen">
+    <button type="button" data-farbe="rose" aria-pressed="true" style="--f:#C9A09A"><i></i>Rosé</button><button type="button" data-farbe="salbei" aria-pressed="false" style="--f:#8F9E84"><i></i>Salbei</button><button type="button" data-farbe="bordeaux" aria-pressed="false" style="--f:#7A2233"><i></i>Bordeaux</button><button type="button" data-farbe="sand" aria-pressed="false" style="--f:#CDB08A"><i></i>Sand</button></div>
+    <p id="farbtext" aria-live="polite">Gartenrosen, Ranunkeln und ein paar dunkle Blüten auf roséfarbenem Leinen.</p></div>
 </section>
 
-<section id="hochzeiten"><div class="tanz"><video data-film src="m/tanz.mp4" poster="m/tanz.webp" muted loop playsinline preload="none" aria-label="Brautpaar beim ersten Tanz im Saal, Gäste an runden Tischen"></video><h2 class="da">Der erste Tanz gehört Ihnen.</h2></div>
-  <div class="hochzeit"><div class="wort da"><p>Empfang, Essen und Tanz finden auf einer Ebene statt. Ihre Gäste bleiben den ganzen Abend zusammen.</p><p>Wir decken die Tische ein, bereiten Empfang und Buffet vor und stimmen Licht und Ton mit Ihrem DJ oder Ihrer Band ab. Am Tisch feiern bis zu 250&nbsp;Gäste mit Ihnen.</p><a class="knopf" href="#anfrage" data-anlass="Hochzeit">Hochzeitstermin anfragen</a></div>
-    <figure class="bild f1"><img src="b/kerzen.webp" width="1100" height="1650" loading="lazy" alt="Gedeckter Hochzeitstisch mit hohen Kerzen vor den Fenstern der Fabrik"></figure><figure class="bild f2"><img src="b/pampas.webp" width="1600" height="1067" loading="lazy" alt="Runder Tisch unter einem großen Gesteck aus Pampasgras"></figure></div>
+<section class="stimmen" id="stimmen" aria-labelledby="stimmen-h">
+  <div class="buehne dunkel" id="stimmbild"><img src="b/stimmen.webp" width="2400" height="1600" alt="" loading="lazy"></div>
+  <h2 id="stimmen-h" class="da">Das schreiben Gäste</h2>
+  <div class="zitat" aria-live="polite"><blockquote><p id="zitat">„Absolut verblüffend, was hier das Team mit Deko und Raumgestaltung auf die Beine stellt. Das eine Mal war es eine Hochzeit und das andere Mal ein Firmenevent: nicht wieder zu erkennen!“</p></blockquote></div>
+  <div class="gaesteliste" role="group" aria-label="Rezension wählen">
+    <button type="button" data-z="0" aria-pressed="true"><b>Benjamin B.</b>Hochzeit und Firmenevent</button><button type="button" data-z="1" aria-pressed="false"><b>Rada S.</b>Geburtstagsparty</button><button type="button" data-z="2" aria-pressed="false"><b>Kristina S.</b>über das Essen</button><button type="button" data-z="3" aria-pressed="false"><b>S. B.</b>über den Ablauf</button></div>
+  <p class="quelle">Quelle: Google-Rezensionen, von uns nicht auf Echtheit geprüft.</p>
 </section>
 
-<section class="essen" id="essen"><div class="feld"><div class="platz"><div class="tisch"><img class="lage" src="m/tafel.webp" alt="Festlich gedeckte Tafel von oben" loading="lazy"></div></div>
-  <div class="menuekarte"><h2>Wie möchten Sie essen?</h2><div class="wahl" style="--v:.18s" role="group" aria-label="Verpflegung wählen">
-    <button type="button" data-w="leer" aria-pressed="false"><b>Nur der Saal</b><small>Sie mieten den Raum mit Bühne, Licht und Ton.</small></button>
-    <button type="button" data-w="buffet" aria-pressed="false"><b>Mit Buffet</b><small>Ihre Gäste bedienen sich am Buffet im Saal.</small></button>
-    <button type="button" data-w="serviert" aria-pressed="true"><b>Am Tisch serviert</b><small>Ein Menü, das unser Service an den Platz bringt.</small></button></div></div></div>
-  <div class="reihe unterm"><p class="satz da">Es kocht unser Partner Gusto Niederrhein, deutsch oder mediterran. Was auf den Tisch kommt, legen Sie vorher mit uns fest.</p><div class="neben da" style="--v:.1s"><p>Auch ein Empfang mit Getränken und kleinen Häppchen ist möglich.</p><a class="weblink" href="#anfrage">Essen gleich mit anfragen</a></div></div>
+<section class="abend" id="hochzeiten" aria-labelledby="abend-h"><div class="abendklebt">
+  <div class="buehne" id="abendbild"><img src="b/abend-1.webp" width="2400" height="1350" loading="lazy" alt="Sektempfang im Saal, Sonne fällt durch die Fenster"><img src="b/abend-2.webp" width="2400" height="1350" loading="lazy" alt="Hochzeitsessen bei Kerzenlicht in der Dämmerung"><img src="b/abend-3.webp" width="2400" height="1350" loading="lazy" alt="Das Brautpaar tanzt allein im Lichtkegel"><img src="b/abend-4.webp" width="2400" height="1350" loading="lazy" alt="Gäste tanzen nachts unter der Discokugel"></div>
+  <h2 id="abend-h">Ein Hochzeitstag in der Fabrik</h2>
+  <ol class="stunden"><li class="an"><a href="#abend-1"><b>15 Uhr</b></a><div><h3>Empfang</h3><p>Die Gläser stehen bereit, wenn Ihre Gäste die Treppe heraufkommen.</p></div></li>
+    <li><a href="#abend-2"><b>19 Uhr</b></a><div><h3>Essen</h3><p>Wir haben eingedeckt, die Kerzen brennen. Bis zu 250&nbsp;Gäste sitzen mit Ihnen am Tisch.</p></div></li>
+    <li><a href="#abend-3"><b>21 Uhr</b></a><div><h3>Erster Tanz</h3><p>Bühne, Licht und Ton sind im Saal. Ihr DJ oder Ihre Band kann direkt anfangen.</p></div></li>
+    <li><a href="#abend-4"><b>24 Uhr</b></a><div><h3>Party</h3><p>Tische, Theke und Tanzfläche liegen auf einer Ebene. So bleiben alle zusammen.</p></div></li></ol>
+  <a class="knopf hell" href="#anfrage" data-anlass="Hochzeit">Hochzeitstermin anfragen</a></div>
+  <i id="abend-1"></i><i id="abend-2"></i><i id="abend-3"></i><i id="abend-4"></i>
 </section>
 
-<section class="firmen" id="firmen"><div class="firma"><h2 class="da">Platz für die ganze Firma</h2><p class="da" style="--v:.08s">Morgens Vorträge mit Bühne und Ton, abends Buffet und DJ: Wir planen Ablauf, Bestuhlung und Catering nach Ihrem Programm.</p>
-    <ul class="anlass da" style="--v:.14s"><li>Betriebsfeier,</li><li>Weihnachtsfeier,</li><li>Sommerfest,</li><li>Tagung,</li><li>Kongress,</li><li>Produktpräsentation,</li><li>Modenschau,</li><li>Ausstellung</li></ul>
-    <a class="weblink" href="#anfrage" data-anlass="Firmenfeier">Firmenfeier anfragen</a><figure class="bild"><img src="b/frei.webp" width="2000" height="1333" loading="lazy" alt="Der leere Saal mit Säulen, Lichttechnik an der Traverse und geschliffenem Boden"></figure></div>
-  <div class="familie"><div><h2 class="da">Für Familie und Freunde</h2><p class="da" style="--v:.08s">Schon ab etwa 30&nbsp;Gästen richten wir den Saal für Ihr Fest ein.</p><ul class="anlass da" style="--v:.14s"><li>Verlobung</li><li>Geburtstag</li><li>Jubiläum</li><li>Gender Reveal</li></ul></div><figure class="bild"><img src="b/teller.webp" width="1600" height="1067" loading="lazy" alt="Gedeckter Tisch mit Leuchter, Gläsern und Servietten in silbernen Ringen"></figure></div>
+<section class="essen" id="essen"><div class="feld"><div class="platz"><div class="tisch"><img class="lage" src="b/toast.webp" alt="Festlich gedeckte Tafel von oben" loading="lazy"></div></div>
+  <div class="papier menuekarte"><h2>Wie möchten Sie essen?</h2><div class="wahl" role="group" aria-label="Verpflegung wählen">
+    <button type="button" data-w="serviert" aria-pressed="true"><b>Am Tisch serviert</b><small>Unser Service bringt das Essen an den Platz, auf Wunsch auch Vorspeisen.</small></button>
+    <button type="button" data-w="buffet" aria-pressed="false"><b>Mit Buffet</b><small>Warm und kalt, aufgebaut im Saal. Jeder nimmt, was er mag.</small></button>
+    <button type="button" data-w="leer" aria-pressed="false"><b>Nur der Saal</b><small>Sie mieten den Raum mit Bühne, Licht und Ton.</small></button></div>
+    <p class="kueche">Es kocht unser Partner Gusto Niederrhein, deutsch oder mediterran.</p></div></div>
 </section>
 
-<section class="saal" id="saal"><div class="reihe"><h2 class="da">Säulen, Stahl und Kronleuchter</h2><p class="da" style="--v:.1s">So sieht der Saal eingedeckt aus. Ziehen Sie die Bilder zur Seite.</p></div>
-  <div class="band" tabindex="0" role="region" aria-label="Bilder aus dem Saal"><figure><img src="b/runde.webp" width="1600" height="1067" loading="lazy" alt="Blick durch die Säulenreihen auf runde Tische"></figure><figure class="hoch"><img src="b/lang.webp" width="1100" height="1650" loading="lazy" alt="Tisch mit schwarzen Servietten und roten Hortensien unter Kronleuchtern"></figure><figure class="flach"><img src="b/glas.webp" width="1600" height="1067" loading="lazy" alt="Teller mit Serviettenring und Gläsern aus der Nähe"></figure><figure><img src="b/kugel.webp" width="1600" height="1067" loading="lazy" alt="Discokugel und Kronleuchter über dem Saal"></figure><figure class="hoch"><img src="b/tisch.webp" width="1100" height="1650" loading="lazy" alt="Runder Tisch mit Stuhlhussen und hohem Gesteck"></figure><figure><img src="b/leuchter.webp" width="1600" height="1067" loading="lazy" alt="Silberner Leuchter auf einem weiß gedeckten Tisch"></figure></div>
-  <div class="reihe plan"><svg viewBox="222 130 1202 962" role="img" aria-label="Grundriss: Saal mit zwölf Säulen, Theke links, Garderobe und Eingang unten in der Mitte, Aufzug daneben, Toiletten unten rechts">
-    <path fill="#F9F6F0" d="M222 145H1422L1407 877H942V1089H603V877H222Z"/>
-    <path fill="#E6C8BE" d="M239 361H311V759H239ZM561 800H748V860H561ZM849 877H927V965H849ZM981 915H1405V1089H981Z"/><path fill="#DDD5C8" d="M998 692H1223V859H998ZM618 981H760V1074H618ZM1341 642H1394V789H1341Z"/>
-    <path fill="#5A1923" fill-rule="evenodd" d="M222 145H1422L1407 877H1335V861H1392L1406 161H238V861H222ZM222 861H452V877H222ZM602 861H764V877H602ZM833 861H1266V877H833ZM603 877H618V1074H927V877H942V1089H603ZM748 796H764V861H748ZM833 796H848V980H833Z"/>
-    <g fill="#5A1923" id="saeulen"></g>
-    <text x="640" y="445">Festsaal</text><text x="330" y="600">Theke</text><text x="440" y="785">Garderobe</text><text x="775" y="780">Eingang</text><text x="650" y="940">Aufzug</text><text x="1085" y="1018">Toiletten</text></svg>
-    <div class="da"><h3>Der Grundriss für Ihre Planung</h3><dl class="masse"><div><dt>31,2 × 19 m</dt><dd>Außenmaß der Etage</dd></div><div><dt>5,1 m</dt><dd>zwischen den Säulen in der Länge</dd></div><div><dt>3,9 m</dt><dd>zwischen den Säulen in der Breite</dd></div><div><dt>Aufzug</dt><dd>direkt neben dem Eingang</dd></div></dl></div></div>
+<section class="anlaesse" id="anlaesse" aria-labelledby="anlass-h">
+  <div class="buehne" id="anlassbild"><img src="b/anlass-tagung.webp" width="2400" height="1350" loading="lazy" alt="Der Saal mit Stuhlreihen und Leinwand"></div>
+  <h2 id="anlass-h" class="da">Ein Saal, viele Anlässe</h2>
+  <div class="anlassliste" role="group" aria-label="Anlass wählen">
+    <button type="button" data-a="tagung" aria-pressed="true">Tagung</button><button type="button" data-a="weihnacht" aria-pressed="false">Weihnachtsfeier</button><button type="button" data-a="mode" aria-pressed="false">Modenschau</button><button type="button" data-a="geburtstag" aria-pressed="false">Geburtstag</button></div>
+  <div class="papier anlasskarte"><div aria-live="polite"><h3 id="anlasstitel">Tagung oder Kongress</h3><p id="anlasstext">Morgens Vorträge mit Bühne und Ton, abends Buffet und DJ. Bestuhlung und Technik richten wir nach Ihrem Programm ein.</p></div>
+    <p class="platzangabe" id="anlassplatz">Stuhlreihen vor der Bühne</p><div class="taten"><a class="knopf" id="anlassanfrage" href="#anfrage">Tagung anfragen</a><a class="weblink" id="anlasssaal" href="#saal">Im Saalmodell ansehen</a></div></div>
+  <p class="auch">Auch für Betriebsfeier, Sommerfest, Produktpräsentation, Ausstellung, Verlobung, Jubiläum und Gender Reveal.</p>
+</section>
+
+<section class="saal" id="saal" aria-labelledby="saal-h">
+  <div class="modell"><canvas id="raum" tabindex="0" role="img" aria-label="Modell des Saals. Mit den Pfeiltasten drehen."></canvas><div class="schilder" aria-hidden="true"><i data-ort="theke">Theke</i><i data-ort="eingang">Eingang</i><i data-ort="garderobe">Garderobe</i><i data-ort="tanz">Tanzfläche</i></div></div>
+  <h2 id="saal-h" class="da">Füllen Sie den Saal</h2>
+  <div class="papier saalkarte"><div class="zahl"><output id="saalzahl" for="saalregler">120</output><label for="saalregler">Gäste</label></div>
+    <input id="saalregler" type="range" min="30" max="400" step="10" value="120">
+    <div class="formen" role="group" aria-label="Bestuhlung wählen"><button type="button" data-form="tisch" aria-pressed="true">Runde Tische</button><button type="button" data-form="stehend" aria-pressed="false">Stehend</button><button type="button" data-form="reihen" aria-pressed="false">Stuhlreihen</button></div>
+    <p id="saaltext" aria-live="polite"></p><a class="knopf" href="#anfrage" id="saalanfrage">Mit 120 Gästen anfragen</a></div>
+  <div class="blicke"><button type="button" id="abendlicht" aria-pressed="false">Abendlicht</button><button type="button" id="augenhoehe" aria-pressed="false">In den Saal gehen</button></div>
+  <p class="drehen">Zum Drehen ziehen</p>
+</section>
+<section class="masse" aria-labelledby="masse-h"><h2 id="masse-h" class="da">Säulen, Stahl und Kronleuchter</h2>
+  <dl class="da"><div><dt>600&nbsp;m²</dt><dd>Veranstaltungsfläche auf einer Ebene</dd></div><div><dt>31,2 × 19&nbsp;m</dt><dd>Außenmaß der Etage</dd></div><div><dt>5,1 × 3,9&nbsp;m</dt><dd>Platz zwischen den Säulen</dd></div><div><dt>1.&nbsp;Obergeschoss</dt><dd>Zugang über die Treppe</dd></div></dl>
+  <div class="band" tabindex="0" role="region" aria-label="Fotos aus dem Saal"><figure class="hoch"><img src="b/lang.webp" width="1100" height="1650" loading="lazy" alt="Tisch mit schwarzen Servietten und roten Hortensien unter Kronleuchtern"></figure><figure class="flach"><img src="b/glas.webp" width="1600" height="1067" loading="lazy" alt="Teller mit Serviettenring und Gläsern aus der Nähe"></figure><figure><img src="b/kugel.webp" width="1600" height="1067" loading="lazy" alt="Discokugel und Kronleuchter über dem Saal"></figure><figure class="hoch"><img src="b/tisch.webp" width="1100" height="1650" loading="lazy" alt="Runder Tisch mit Stuhlhussen und hohem Gesteck"></figure><figure><img src="b/leuchter.webp" width="1600" height="1067" loading="lazy" alt="Silberner Leuchter auf einem weiß gedeckten Tisch"></figure></div>
 </section>
 
 <section class="fragen"><figure class="bild"><img src="b/fenster.webp" width="1600" height="1067" loading="lazy" alt="Sonnenlicht fällt durch die Fenster auf gedeckte Tische"></figure><div><h2 class="da">Gut zu wissen</h2>
-  <details open><summary>Wie viele Gäste passen in den Saal?</summary><p>Im Stehen bis zu 400. Mit Tischen und Buffet sind es bis zu 250. Feiern sind ab etwa 30&nbsp;Gästen möglich.</p></details>
+  <details open><summary>Wie viele Gäste passen in den Saal?</summary><p>Im Stehen bis zu 400. Mit Tischen und Buffet sind es bis zu 250. Los geht es ab etwa 30&nbsp;Gästen.</p></details>
   <details><summary>Wo parken unsere Gäste?</summary><p>Auf den kostenlosen Parkplätzen im Hof, direkt vor dem Haus.</p></details>
+  <details><summary>Gibt es einen Aufzug für Gäste?</summary><p>Nein. Der Saal liegt im ersten Obergeschoss, Ihre Gäste kommen über die Treppe. Wenn jemand schlecht Treppen steigen kann, sprechen Sie uns bitte vor der Buchung an.</p></details>
   <details><summary>Können wir den Saal vorher ansehen?</summary><p>Ja, nach Absprache vor Ort. Vorab können Sie sich online umsehen: <a class="weblink" href="https://www.fabrik-eventlocation.de/location/#360" target="_blank" rel="noopener">360-Grad-Rundgang öffnen</a></p></details>
   <details><summary>Was kostet eine Feier?</summary><p>Das hängt vom Anlass, von der Gästezahl und vom Essen ab. Schicken Sie uns diese drei Angaben, dann rechnen wir Ihnen ein Angebot aus.</p></details>
   <details><summary>Welche Technik ist vorhanden?</summary><p>Bühne, Musikanlage und Lichttechnik sind im Saal. Für Vorträge und Präsentationen richten wir sie nach Ihrem Programm ein.</p></details></div>
 </section>
 
-<section class="anfrage" id="anfrage"><h2 class="da">Wann feiern Sie?</h2>
-  <div class="wie"><ol><li><b>Sie schreiben uns</b>Datum, Anlass und ungefähre Gästezahl genügen.</li><li><b>Sie sehen sich den Saal an</b>Vor Ort oder zuerst im 360-Grad-Rundgang.</li><li><b>Sie bekommen ein Angebot</b>Mit Raum, Essen und Technik.</li><li><b>Wir planen den Tag</b>Ablauf, Tische und Menü stimmen wir mit Ihnen ab.</li></ol>
-    <div class="direkt"><p>Lieber direkt sprechen? Montag bis Freitag, 9 bis 18&nbsp;Uhr.</p><a class="weblink" href="tel:+4921313666772">02131 366 67 72</a></div></div>
-  <form id="form"><div><label for="datum">Wunschdatum</label><input id="datum" name="datum" type="date" required></div>
-    <div><label for="anlass">Anlass</label><span class="pfeil"><select id="anlass" name="anlass"><option>Hochzeit</option><option>Verlobung</option><option>Firmenfeier</option><option>Tagung oder Kongress</option><option>Präsentation oder Ausstellung</option><option>Geburtstag oder Jubiläum</option><option>Gender Reveal</option><option>Anderer Anlass</option></select></span></div>
-    <div class="ganz"><label for="gaeste">Gäste</label><div class="gaeste"><input id="gaeste" name="gaeste" type="range" min="30" max="400" step="10" value="120"><output for="gaeste">120</output></div></div>
-    <fieldset class="ganz"><legend>Essen</legend><div class="felder"><label><input type="radio" name="essen" value="Nur der Saal"><span>Nur der Saal</span></label><label><input type="radio" name="essen" value="Mit Buffet"><span>Mit Buffet</span></label><label><input type="radio" name="essen" value="Am Tisch serviert" checked><span>Am Tisch serviert</span></label></div></fieldset>
-    <fieldset class="ganz"><legend>Farbe</legend><div class="felder"><label><input type="radio" name="farbe" value="salbei" checked><span><i style="--f:#9AAA8E"></i>Salbei</span></label><label><input type="radio" name="farbe" value="bordeaux"><span><i style="--f:#8d2438"></i>Bordeaux</span></label><label><input type="radio" name="farbe" value="sand"><span><i style="--f:#D5BC99"></i>Sand</span></label><label><input type="radio" name="farbe" value="offen"><span>Noch offen</span></label></div></fieldset>
-    <div class="ganz"><label for="name">Ihr Name</label><input id="name" name="name" autocomplete="name" required></div>
-    <div class="ganz"><label for="text">Was sollen wir noch wissen?</label><textarea id="text" name="text"></textarea></div>
-    <div class="ganz"><button class="knopf">Anfrage als E-Mail öffnen</button><p class="hinweis">Ihr E-Mail-Programm öffnet sich mit der fertigen Anfrage. Abgeschickt wird sie erst, wenn Sie auf Senden tippen.</p></div></form>
+<section class="anfrage" id="anfrage" aria-labelledby="anfrage-h"><div class="buehne"><picture><source media="(max-width:820px)" srcset="b/leinen-hoch.webp"><img src="b/leinen.webp" width="2400" height="1350" loading="lazy" alt=""></picture></div>
+  <form id="form" novalidate><div class="umschlag" aria-hidden="true"><div class="rueck"></div><div class="brief"></div><div class="tasche"></div><div class="klappe"></div><div class="siegel"></div></div>
+    <div class="papier einladung"><h2 id="anfrage-h">Ihre Anfrage</h2>
+      <p class="satz">Wir planen <button type="button" class="wort" data-feld="anlass" aria-haspopup="dialog">eine Hochzeit</button> <button type="button" class="wort offen" data-feld="datum" aria-haspopup="dialog">Datum wählen</button> mit <button type="button" class="wort" data-feld="gaeste" aria-haspopup="dialog">120 Gästen</button> <button type="button" class="wort" data-feld="form" aria-haspopup="dialog">an runden Tischen</button>. Wir wünschen uns <button type="button" class="wort" data-feld="essen" aria-haspopup="dialog">Essen am Tisch serviert</button>. Unsere Farbe ist <button type="button" class="wort farbwort" data-feld="farbe" aria-haspopup="dialog">Rosé</button>.</p>
+      <div class="unter"><div><label for="name">Ihr Name</label><input id="name" name="name" autocomplete="name" required></div><div><label for="kontakt">E-Mail oder Telefon</label><input id="kontakt" name="kontakt" autocomplete="email" required></div>
+        <div class="ganz"><label for="text">Was sollen wir noch wissen? <span>(freiwillig)</span></label><textarea id="text" name="text" rows="1"></textarea></div></div>
+      <div class="schluss"><button class="knopf">Anfrage fertigstellen</button><p id="fehler" role="alert"></p></div></div>
+    <div class="danach" tabindex="-1" hidden><h3>Ihre Anfrage ist fertig.</h3><p>Schicken Sie sie jetzt als E-Mail ab. Danach prüfen wir den Termin, zeigen Ihnen auf Wunsch den Saal und schreiben Ihnen ein Angebot mit Raum, Essen und Technik.</p><div class="taten"><a class="knopf" id="mail" href="mailto:info@fabrik-eventlocation.de">E-Mail öffnen</a><button type="button" class="weblink" id="zurueck">Noch einmal ändern</button></div></div></form>
+  <p class="direkt">Lieber direkt sprechen? <a class="weblink" href="tel:+4921313666772">02131 366 67 72</a><span>Montag bis Freitag, 9 bis 18&nbsp;Uhr</span></p>
+  <dialog id="wahlkarte" aria-label="Auswahl"></dialog>
 </section>
 </main>
 
 <footer class="fuss"><div class="daten"><p>Fabrik Eventlocation<br>Büdericher Str. 26<br>41460 Neuss</p><p><a href="tel:+4921313666772">02131 366 67 72</a><br><a href="mailto:info@fabrik-eventlocation.de">info@fabrik-eventlocation.de</a></p><p>Montag bis Freitag<br>9 bis 18&nbsp;Uhr</p><p><a class="weblink" href="https://www.google.com/maps/search/?api=1&query=B%C3%BCdericher+Str.+26%2C+41460+Neuss" target="_blank" rel="noopener">Route planen</a></p></div>
-<div class="gross" role="img" aria-label="Fabrik"><canvas data-lack="fuss" aria-hidden="true"></canvas></div><p class="recht"><span>© 2026 Fabrik Eventlocation</span><span><a href="https://www.fabrik-eventlocation.de/impressum">Impressum</a><a href="https://www.fabrik-eventlocation.de/datenschutzerklaerung/">Datenschutz</a></span></p></footer>
-<script type="module" src="seite.js"></script>
+<div class="gross" role="img" aria-label="Fabrik"><canvas data-lack="fuss" aria-hidden="true"></canvas></div><p class="recht"><span>© 2026 Fabrik Eventlocation. Einige Bilder sind computergenerierte Beispiele für Dekoration und Aufbau.</span><span><a href="https://www.fabrik-eventlocation.de/impressum">Impressum</a><a href="https://www.fabrik-eventlocation.de/datenschutzerklaerung/">Datenschutz</a></span></p></footer>
+<script type="module" src="seite.js?v=2"></script>
 </body></html>
