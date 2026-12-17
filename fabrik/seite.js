@@ -25,6 +25,14 @@ function schreibe(){const T={anlass:ANLASS[W.anlass],datum:W.datum=='offen'?'zu 
 const still=new Image();still.src='b/rose.webp';
 const SICHT={auftakt:(w,h)=>w<821?{rh:(h-(w<600?368:424))/h,ax:.86}:{ax:1},fuss:()=>({zoom:1.45,ax:.92,ay:.5})};
 const flaechen={};
+const ART=R.dataset.auftakt;let neuerAuftakt=null;if(ART)$('canvas[data-lack=auftakt]').remove();
+// Auftakte rund ums Feiern (feste.js): eigene Texte, kein Lack auf der ganzen Seite
+const FEST={gedeck:['Sie laden ein,','wir decken ein.','Festsaal in Neuss mit 600\u00a0m² für Hochzeiten, Firmenfeiern und private Feste. Tische, Dekoration und Essen kommen auf Wunsch von uns.'],
+  anlass:['Was','feiern Sie?','Festsaal in Neuss: 600\u00a0m² für Hochzeiten, Firmenfeiern und private Feste mit 30 bis 400\u00a0Gästen.'],
+  licht:['Der Abend','gehört Ihnen.','600\u00a0m² Festsaal in Neuss für Hochzeiten, Firmenfeiern und private Feste mit 30 bis 400\u00a0Gästen.']}[R.dataset.fest];
+if(FEST){$$('h1 span').forEach((e,i)=>e.textContent=FEST[i]+' ');$('.titel p').textContent=FEST[2];$('.saaltext p').textContent='Säulen, Kronleuchter und große Fenster, alles auf einer Ebene im ersten Obergeschoss eines Backsteinbaus. Seit 2015 wird hier gefeiert und getanzt.';
+  $('meta[name=description]').content='Festsaal in Neuss: 600 m² für Hochzeiten, Firmenfeiern und private Feste mit 30 bis 400 Gästen. Mit Buffet, Menü oder nur der Saal.';
+  $$('canvas[data-lack]').forEach(c=>c.remove());film.pause();film.removeAttribute('src');film.removeAttribute('poster');R.classList.add('betextet')}
 for(const c of $$('canvas[data-lack]')){const n=c.dataset.lack;try{const l=lack(c,film,still,SICHT[n]);if(l)flaechen[n]={l,c,an:false}}catch(e){console.error(e)}if(!flaechen[n])c.remove()}
 if(flaechen.auftakt)R.classList.add('gl');
 if(flaechen.fuss){const l=flaechen.fuss.l;l.voll=1;l.c1=FARBEN.rose.gl;l.tropfen=false}
@@ -33,21 +41,47 @@ Object.values(flaechen).forEach(f=>sehen.observe(f.c));
 const malen=()=>{for(const f of Object.values(flaechen))if(f.an)f.l.male(ruhig)};
 if(ruhig){still.onload=()=>setTimeout(malen,50);addEventListener('scroll',()=>requestAnimationFrame(malen),{passive:true})}else(function lauf(){requestAnimationFrame(lauf);malen()})();
 addEventListener('pointermove',e=>{if(!ruhig)for(const f of Object.values(flaechen))if(f.an)f.l.zeiger(e.clientX,e.clientY)},{passive:true});
-addEventListener('pointerdown',()=>{if(!ruhig&&film.paused)film.play().catch(()=>{})},{passive:true});
+addEventListener('pointerdown',()=>{if(!ruhig&&!FEST&&film.paused)film.play().catch(()=>{})},{passive:true});
 
 // Beim Scrollen: Lack laeuft ab, der Hochzeitstag vergeht
 const abend=$('.abend'),szenen=$$('#abendbild>*'),stunden=$$('.stunden li');
-let alt=scrollY,stunde=0;const stufe=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
+// Am Rechner schaltet eine Geste genau eine Stunde weiter, auf Touchgeraeten wischt man durch die Bilder.
+// Solange der Block klebt, sieht man die Scrollposition nicht. Darum darf sie auf den Ruhepunkt der Stunde springen.
+const streifen=matchMedia('(max-width:820px),(hover:none) and (pointer:coarse)'),abendbild=$('#abendbild'),rad={zeit:-1e4,schritt:0,weg:0,fertig:true,drin:false,raus:0,spitze:0,tief:0,liste:[]};
+const lage=()=>{const r=abend.getBoundingClientRect(),raum=r.height-innerHeight;return{oben:scrollY+r.top,raum,p:-r.top/raum}},innen=p=>p>0&&p<1;
+const springe=y=>scrollTo({top:y,behavior:'instant'}),rast=(l,k)=>l.oben+l.raum*(k+.5)/4;
+function zeige(k){if(k==stunde)return;stunde=k;stunden.forEach((li,i)=>{li.classList.toggle('an',i==k);$('a',li).toggleAttribute('aria-current',i==k)});szenen.forEach((b,i)=>b.classList.toggle('an',i<=k))}
+stunden.forEach((li,k)=>$('a',li).onclick=e=>{e.preventDefault();if(streifen.matches)return abendbild.scrollTo({left:szenen[k].offsetLeft,behavior:ruhig?'instant':'smooth'});
+  const l=lage();scrollTo({top:rast(l,k),behavior:innen(l.p)||ruhig?'instant':'smooth'});zeige(k)});
+abendbild.addEventListener('scroll',()=>{if(streifen.matches)zeige(Math.min(3,Math.round(abendbild.scrollLeft/(szenen[1].offsetLeft||1))))},{passive:true});
+// Neue Geste: kurze Pause davor, oder der Schwung nimmt wieder zu statt auszulaufen
+addEventListener('wheel',e=>{if(streifen.matches||e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
+  const t=e.timeStamp,d=e.deltaY*(e.deltaMode==1?16:1),pause=t-rad.zeit>140;rad.zeit=t;
+  rad.liste=rad.liste.filter(x=>t-x[0]<300);rad.liste.push([t,Math.abs(d)]);
+  const summe=(a,b)=>rad.liste.reduce((s,x)=>t-x[0]>=a&&t-x[0]<b?s+x[1]:s,0),jetzt=summe(0,150);
+  if(jetzt>=rad.spitze)rad.spitze=rad.tief=jetzt;else rad.tief=Math.min(rad.tief,jetzt);
+  const neu=pause||jetzt>30&&(t-rad.schritt>600&&jetzt>=summe(150,300)*.9||t-rad.schritt>250&&rad.tief<rad.spitze*.6&&jetzt>rad.tief*1.5);
+  if(neu){rad.weg=0;rad.fertig=false;rad.raus=0}else if(rad.raus)return;
+  const l=lage();if(!innen(l.p)){rad.drin=false;return}
+  rad.drin=true;if(rad.fertig)return;rad.weg+=d;if(Math.abs(rad.weg)<10)return;
+  const k=stunde+Math.sign(rad.weg);rad.fertig=true;rad.schritt=t;rad.spitze=rad.tief=0;
+  if(k<0||k>3){// Dieselbe Geste fuehrt gleich bis zum Nachbarblock
+    rad.drin=false;rad.raus=1;const z=k<0?l.oben-1:l.oben+l.raum+1;springe(z);scrollTo({top:k<0?z-innerHeight:z+innerHeight-1,behavior:ruhig?'instant':'smooth'})}else{zeige(k);springe(rast(l,k))}},{passive:true,capture:true});
+// Auch die Nachbarn bremsen, sonst rollt der restliche Schwung ueber ihren Anfang hinweg
+for(const b of[abend.previousElementSibling,abend,abend.nextElementSibling])b.addEventListener('wheel',e=>{if((rad.drin||rad.raus)&&e.cancelable&&!e.ctrlKey&&Math.abs(e.deltaX)<=Math.abs(e.deltaY))e.preventDefault()},{passive:false});
+let alt=scrollY,stunde=0,warInnen=false;const stufe=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
 function scrolle(){const y=scrollY;
   if(!ruhig){const p=Math.min(1,Math.max(0,y/(auftakt.offsetHeight-innerHeight)));
     if(flaechen.auftakt){flaechen.auftakt.l.lauf=Math.min(1,Math.max(0,(p-.04)/.74));flaechen.auftakt.l.tropfen=p<.02}else $('.still').style.opacity=1-stufe(.1,.6,p);
-    klebt.style.setProperty('--p',p);const t=stufe(.03,.15,p),s=stufe(.56,.74,p);
+    neuerAuftakt?.(p);klebt.style.setProperty('--p',p);const t=stufe(.03,.15,p),s=stufe(.56,.74,p);
     titel.style.cssText=`opacity:${1-t};transform:translateY(${-t*5}rem);visibility:${t==1?'hidden':'visible'}`;saaltitel.style.cssText=`opacity:${s};transform:translateY(${(1-s)*3}rem);visibility:${s?'visible':'hidden'}`}
-  const r=abend.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0){const p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));
-    const k=Math.min(3,Math.floor(p*4));szenen.forEach((b,i)=>b.style.opacity=i?(ruhig?+(i<=k):stufe(i/4-.07,i/4+.05,p)):1);
-    if(k!=stunde){stunden[stunde].classList.remove('an');stunden[k].classList.add('an');stunde=k}}
+  if(!streifen.matches){const l=lage(),in_=innen(l.p),amRad=performance.now()-rad.zeit<200;
+    if(in_&&!warInnen&&amRad){rad.drin=rad.fertig=true;rad.schritt=performance.now();zeige(y>alt?0:3)}
+    warInnen=in_;if(in_&&amRad&&rad.drin){kopf.classList.add('weg');const z=rast(l,stunde);if(Math.abs(y-z)>1)springe(z);alt=z;return}
+    zeige(Math.min(3,Math.max(0,Math.floor(l.p*4))))}
   kopf.classList.toggle('weg',y>alt&&y>60);kopf.classList.toggle('fest',y>innerHeight*.3&&y<alt||y>innerHeight*.3&&kopf.classList.contains('fest'));if(y<innerHeight*.12)kopf.classList.remove('fest');alt=y}
 addEventListener('scroll',scrolle,{passive:true});addEventListener('resize',scrolle);scrolle();
+if(ART)import(FEST?'./feste.js':'./auftakt.js').then(m=>m.auftakt(ART,{ruhig,maus,faerbe:n=>faerbe(n),waehle:a=>{W.anlass=a;schreibe()}})).then(f=>{neuerAuftakt=f;scrolle()}).catch(e=>{console.error(e);klebt.classList.add('steht')});
 
 // Bild austauschen: das neue legt sich mit einer Maske ueber das alte
 function lege(wo,src,alt,art,gilt){const i=new Image();i.src=src;i.alt=alt;i.className=ruhig?'':art;i.decode().catch(()=>{}).then(()=>{if(!gilt())return;wo.append(i);const weg=()=>{while(wo.firstElementChild!=i)wo.firstElementChild.remove();i.className=''};ruhig?weg():i.onanimationend=weg})}
@@ -56,7 +90,7 @@ vorab('.farbe',Object.keys(FARBEN).map(n=>`b/tisch-${n}.webp`));
 
 // Farbe: der Tisch zieht sich um, Einladung, Saalmodell und Fuss ziehen mit
 let tischfarbe='rose',modell=null;
-function faerbe(n){W.farbe=n;schreibe();if(!n)return;const F=FARBEN[n];druecke($$('[data-farbe]'),$(`[data-farbe=${n}]`));$('#farbtext').textContent=F.text;R.style.setProperty('--lack',F.f);flaechen.fuss?.l.faerbe(F.gl,ruhig);modell?.farbe(n);if(ruhig)requestAnimationFrame(malen);
+function faerbe(n){W.farbe=n;schreibe();if(!n)return;const F=FARBEN[n];druecke($$('[data-farbe]'),$(`[data-farbe=${n}]`));$('#farbtext').textContent=F.text;R.style.setProperty('--lack',F.f);if(FEST)$('.fuss .gross').style.backgroundImage=`url(b/tisch-${n}.webp)`;flaechen.fuss?.l.faerbe(F.gl,ruhig);modell?.farbe(n);if(ruhig)requestAnimationFrame(malen);
   if(n!=tischfarbe){tischfarbe=n;lege($('#tischbild'),`b/tisch-${n}.webp`,F.alt,'guss',()=>tischfarbe==n)}}
 R.style.setProperty('--lack',FARBEN.rose.f);
 $$('[data-farbe]').forEach(b=>b.onclick=()=>faerbe(b.dataset.farbe));
@@ -111,6 +145,9 @@ const band=$('.band');let zug=null;band.onpointerdown=e=>{if(e.pointerType=='mou
 band.onpointermove=e=>{if(zug)band.scrollLeft=zug[1]-(e.clientX-zug[0])};band.onpointerup=band.onpointercancel=()=>{zug=null;band.classList.remove('zieht')};
 
 // Menue
+// Spruenge auf der Seite lassen die Adresse sauber, sonst landet jedes Neuladen wieder am Sprungziel
+document.addEventListener('click',e=>{const a=e.target.closest?.('a[href^="#"]');if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();
+  const z=document.getElementById(a.hash.slice(1));if(!z)return scrollTo({top:0});z.scrollIntoView();z.tabIndex=-1;z.style.outline='none';z.focus({preventScroll:true})});
 const M=$('#menue');$('.menue').onclick=()=>M.showModal();M.onclick=e=>{if(e.target.closest('a,.knopfzu'))M.close()};
 
 // Einladung: jedes markierte Wort oeffnet seine Auswahl

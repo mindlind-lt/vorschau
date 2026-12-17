@@ -4,7 +4,10 @@
 <meta name="description" content="Festsaal in einer ehemaligen Lackfabrik in Neuss: 600 m² für Hochzeiten, Firmenfeiern und private Feste mit 30 bis 400 Gästen. Mit Buffet, Menü oder nur der Saal.">
 <link rel="icon" href="b/fabrik-zeichen.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://api.fontshare.com"><link rel="preload" as="image" href="b/rose.webp">
-<link rel="stylesheet" href="stil.css?v=2"></head>
+<link rel="stylesheet" href="stil.css?v=3">
+<script>{const a=new URLSearchParams(location.search).get("auftakt");const d=document.documentElement.dataset;if(["anstrich","dosen","kugel"].includes(a))d.auftakt=a;if(["gedeck","anlass","licht"].includes(a))d.auftakt=d.fest=a
+// Beim Neuladen nicht wieder zum alten Sprungziel (#anfrage) fahren. Links von anderen Seiten gelten weiter
+try{if(location.hash&&(performance.getEntriesByType("navigation")[0]?.type=="reload"||sessionStorage.war&&!document.referrer))history.replaceState(null,"",location.pathname+location.search);sessionStorage.war=1}catch{}}</script></head>
 <body>
 <video id="film" src="b/rose.mp4" poster="b/rose.webp" muted loop autoplay playsinline aria-hidden="true" tabindex="-1"></video>
 <a class="sprung knopf" href="#anfrage">Direkt zur Anfrage</a>
@@ -110,5 +113,5 @@
 
 <footer class="fuss"><div class="daten"><p>Fabrik Eventlocation<br>Büdericher Str. 26<br>41460 Neuss</p><p><a href="tel:+4921313666772">02131 366 67 72</a><br><a href="mailto:info@fabrik-eventlocation.de">info@fabrik-eventlocation.de</a></p><p>Montag bis Freitag<br>9 bis 18&nbsp;Uhr</p><p><a class="weblink" href="https://www.google.com/maps/search/?api=1&query=B%C3%BCdericher+Str.+26%2C+41460+Neuss" target="_blank" rel="noopener">Route planen</a></p></div>
 <div class="gross" role="img" aria-label="Fabrik"><canvas data-lack="fuss" aria-hidden="true"></canvas></div><p class="recht"><span>© 2026 Fabrik Eventlocation. Einige Bilder sind computergenerierte Beispiele für Dekoration und Aufbau.</span><span><a href="https://www.fabrik-eventlocation.de/impressum">Impressum</a><a href="https://www.fabrik-eventlocation.de/datenschutzerklaerung/">Datenschutz</a></span></p></footer>
-<script type="module" src="seite.js?v=2"></script>
+<script type="module" src="seite.js?v=3"></script>
 </body></html>
