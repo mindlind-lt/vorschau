@@ -76,6 +76,8 @@ h2{font-size:var(--gross)}
 .karussell{--w:min(100vw - 2*var(--rand) - 330px,max(68svh,520px),900px);--titel:clamp(2.75rem,5.4vw,5.5rem);position:relative}
 .teller{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 calc(50% - var(--w)/2);scrollbar-width:none;cursor:grab;overscroll-behavior-x:contain}
 .teller::-webkit-scrollbar{display:none}
+/* Senkrecht scrollt der Finger immer die Seite, das Blättern übernimmt script.js */
+.teller,.teller *{touch-action:pan-y pinch-zoom}
 .teller.zieht{cursor:grabbing;scroll-snap-type:none}
 .teller li{flex:0 0 var(--w);min-width:0;scroll-snap-align:center;display:grid;grid-template-columns:100%;justify-items:center;align-content:start}
 /* --d: Abstand zur Mitte, --s: derselbe mit Vorzeichen, holt die Nachbarn näher heran */

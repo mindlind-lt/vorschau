@@ -37,7 +37,7 @@ pause.addEventListener('click', () => { halted = !halted; label(); sync(); }); l
 // Küche: Abstand zur Mitte steuert Licht und Größe
 const row = $('.teller'), plates = $$('li', row), names = $$('.namen button');
 const prevDish = $('.zurueck'), nextDish = $('.weiter'), wrap = i => (i + plates.length) % plates.length;
-let front = -1, goal = 1, rest;
+let front = -1, goal = 1, rest, drag = null, dragged = false;
 const light = () => {
   const mid = row.getBoundingClientRect().left + row.clientWidth / 2;
   let best = 0, min = 9;
@@ -46,7 +46,7 @@ const light = () => {
     li.style.setProperty('--d', clamp(d)); li.style.setProperty('--s', Math.sign(s) * clamp(d)); if (d < min) { min = d; best = i; }
   });
   // Schnelle Klicks zählen vom Ziel aus, nach dem Stillstand wieder vom Teller in der Mitte
-  clearTimeout(rest); rest = setTimeout(() => { goal = front; }, 160);
+  clearTimeout(rest); rest = setTimeout(() => { goal = front; if (!drag) row.classList.remove('zieht'); }, 160);
   if (best === front) return;
   front = best;
   names.forEach((b, i) => b.setAttribute('aria-pressed', i === best));
@@ -67,11 +67,29 @@ row.addEventListener('keydown', e => { const o = { ArrowLeft: -1, ArrowRight: 1 
 row.addEventListener('scroll', light, { passive: true });
 addEventListener('resize', light);
 serve(1, 'instant'); light();
-let drag = null, dragged = false;
 plates.forEach((li, i) => li.addEventListener('click', () => { if (!dragged && i !== front) go(i); }));
-row.addEventListener('pointerdown', e => { dragged = false; if (e.pointerType === 'mouse') drag = { x: e.clientX, left: row.scrollLeft, moved: false }; });
-addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x; if (Math.abs(dx) > 4) { drag.moved = dragged = true; row.classList.add('zieht'); } if (drag.moved) row.scrollLeft = drag.left - dx * 1.4; });
-addEventListener('pointerup', () => { if (drag?.moved) { go(front); setTimeout(() => row.classList.remove('zieht'), 450); } drag = null; });
+row.addEventListener('pointerdown', e => { dragged = false; drag = e.isPrimary && !e.button ? { x: e.clientX, y: e.clientY, left: row.scrollLeft, von: front, maus: e.pointerType === 'mouse', moved: false } : null; });
+addEventListener('pointermove', e => {
+  if (!drag) return;
+  const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+  if (!drag.moved) {
+    if (Math.hypot(dx, dy) < (drag.maus ? 4 : 6)) return;
+    // Mit dem Finger blättert nur eine klar waagerechte Bewegung, im Zweifel scrollt die Seite
+    if (!drag.maus && Math.abs(dx) < Math.abs(dy) * 1.5) { drag = null; return; }
+    drag.moved = dragged = true; row.classList.add('zieht');
+  }
+  row.scrollLeft = drag.left - dx * (drag.maus ? 1.4 : 1);
+});
+// Sobald geblättert wird, bleibt die Seite stehen (Safari scrollt sonst mit)
+row.addEventListener('touchmove', e => { if (drag?.moved && e.cancelable) e.preventDefault(); }, { passive: false });
+const los = e => {
+  const d = drag; drag = null;
+  if (!d?.moved) return;
+  // Ein kurzer Wisch reicht für den nächsten Teller
+  const dx = e.clientX - d.x, weiter = !d.maus && e.type === 'pointerup' && front === d.von && Math.abs(dx) > 30 ? -Math.sign(dx) : 0;
+  go(Math.min(plates.length - 1, Math.max(0, front + weiter))); light();
+};
+addEventListener('pointerup', los); addEventListener('pointercancel', los);
 
 // Scrollszenen
 const hero = $('.hero'), buffet = $('.buffet'), ride = $('.fahrt'), price = $('.preis'), concert = $('.konzert');
