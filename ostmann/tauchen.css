@@ -1,0 +1,54 @@
+:root{--grund:#020D15;--tinte:#EFF5F6;--akzent:#fff}
+.knopf{color:#04141d}.knopf:hover{background:#cfe3e8}
+.kopf{position:fixed;transition:transform .35s cubic-bezier(.2,.7,.2,1)}.kopf.weg:not(:focus-within){transform:translateY(-100%)}
+/* Tauchgang: 1,9 Schirme bis zum Laden, danach je Uhr 0,8 */
+.meer{position:relative;height:calc(100svh + 190vh + 400vh)}
+.meer #uhren{position:absolute;top:192vh}
+.klebt{position:sticky;top:0;height:100svh;overflow:hidden}
+.klebt canvas,.klebt .still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.klebt #film{position:absolute;width:2px;height:2px;opacity:0;pointer-events:none}
+.gl .still{visibility:hidden}
+.wort{position:absolute;left:var(--rand);top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;max-width:min(52vw,860px)}
+.wort h1{font-size:clamp(34px,4.7vw,92px);line-height:1.04}.wort h1 span{display:block;white-space:nowrap}
+.gl .wort h1{color:transparent}
+.wort p{max-width:34ch;margin:28px 0 34px;font-size:clamp(18px,1rem + .5vw,24px);line-height:1.4}
+.laden{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}.laden.da{opacity:1;visibility:visible}
+.modell{position:absolute;left:var(--rand);top:50%;translate:0 -54%;width:min(40vw,620px)}
+.modell>*{transition:opacity .45s,transform .6s cubic-bezier(.2,.7,.2,1)}.modell>:nth-child(2){transition-delay:.05s}.modell>:nth-child(3){transition-delay:.1s}.modell>:nth-child(4){transition-delay:.15s}
+.modell.wechsel>*{opacity:0;transform:translateY(22px);transition-duration:.22s;transition-delay:0s}
+.modell h2{font-size:clamp(38px,5vw,96px);line-height:.98}
+.modell p{max-width:32ch;margin-top:22px;font-size:clamp(18px,1rem + .5vw,24px);line-height:1.4}
+.modell dl{display:flex;gap:clamp(28px,4vw,64px);margin:34px 0}.modell dt{font-size:var(--klein)}.modell dd{margin:4px 0 0;font-size:clamp(28px,1.2rem + 1.4vw,46px);font-weight:500;font-stretch:112%;letter-spacing:-.02em;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}
+.wahl{position:absolute;inset:auto auto 22px var(--rand);display:flex;gap:clamp(18px,2.2vw,36px)}
+.wahl button{min-height:48px;padding:0;border:0;background:none;color:inherit;font:400 17px/1.2 Archivo,sans-serif;text-align:left;cursor:pointer;opacity:.66;transition:opacity .3s}.wahl button:hover,.wahl [aria-pressed=true]{opacity:1}.wahl [aria-pressed=true]{font-weight:600}
+/* Lieferung und Band */
+.kommt,.passt{position:relative;min-height:100svh;overflow:hidden;display:flex}
+.kommt img,.passt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.kommt div,.passt div{position:relative;padding:clamp(110px,17vh,190px) var(--rand)}
+.kommt h2,.passt h2{font-size:clamp(34px,4.7vw,92px);max-width:11ch}.kommt p,.passt p{margin-top:24px;max-width:30ch;font-size:clamp(18px,1rem + .5vw,24px);line-height:1.4}
+.passt div{align-self:flex-end;padding-block:0 clamp(48px,9vh,110px)}.passt h2{max-width:16ch}
+/* Bezahlen: die Uhr taucht auf */
+.zahlen{height:420vh;position:relative}.zahlen .fest{position:sticky;top:0;height:100svh;overflow:hidden}
+.zahlen video{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;transform:scale(1.3);transform-origin:0 40%}
+.zahlen .fest::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#020d15b3 10%,#020d1500 58%)}
+.zahlen h2,.zahlen ol{z-index:1}
+.zahlen h2{position:absolute;left:var(--rand);top:clamp(92px,13vh,130px);font-size:var(--mittel);letter-spacing:-.015em}
+.zahlen ol{position:absolute;left:var(--rand);top:50%;width:min(42vw,620px)}
+.zahlen li{position:absolute;inset:0 0 auto;translate:0 -42%;opacity:0;transform:translateY(44px);transition:opacity .45s,transform .7s cubic-bezier(.2,.7,.2,1)}.zahlen li.war{transform:translateY(-44px)}.zahlen li.an{opacity:1;transform:none}
+.zahlen b{display:block;font-weight:500;font-stretch:112%;font-size:clamp(64px,8.6vw,168px);line-height:.95;letter-spacing:-.045em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.zahlen h3{margin-top:26px}.zahlen li p{margin-top:12px;max-width:32ch;font-size:clamp(18px,1rem + .5vw,24px);line-height:1.4}
+.fragen{padding:clamp(110px,13vw,200px) var(--rand);display:grid;grid-template-columns:1fr 1.5fr;gap:48px}
+.fragen>div{display:grid;gap:8px}.fragen details{background:#08202c}.fragen summary{padding:24px 26px;font-size:var(--mittel);font-weight:500;line-height:1.2;cursor:pointer;list-style:none}.fragen summary::-webkit-details-marker{display:none}.fragen summary:hover,.fragen details[open]{background:#0c2b3a}.fragen details p{padding:0 26px 28px;max-width:52ch}
+footer{padding:0 var(--rand) 32px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 48px;font-size:var(--klein)}footer p{max-width:72ch}footer .gross{flex:none;width:100%;max-width:none;font-size:19.1vw;font-weight:500;font-stretch:125%;letter-spacing:-.055em;line-height:.86;margin:0 0 24px -.06em;white-space:nowrap}
+@media(max-width:900px){
+  .wort{top:92px;bottom:24px;right:var(--rand);max-width:none;justify-content:flex-start}.wort h1{font-size:clamp(30px,9.2vw,72px)}.wort p{margin:16px 0 0;font-size:18px}.wort .knopf{margin-top:auto;width:100%}
+  .modell{top:auto;bottom:92px;translate:none;width:auto;right:var(--rand)}.modell h2{font-size:clamp(32px,9.2vw,64px)}.modell p{margin-top:10px;font-size:17px}.modell dl{margin:18px 0}.modell .knopf{width:100%}
+  .wahl{inset:auto 0 14px;padding:0 var(--rand);overflow-x:auto;gap:24px;justify-content:flex-start;scrollbar-width:none}.wahl button{white-space:nowrap;flex:none}
+  .kommt,.passt{display:block;min-height:0}.kommt img,.passt img{position:static;height:58svh}.kommt img{object-position:72% 50%}.passt img{object-position:58% 50%}.kommt div,.passt div{padding:36px var(--rand) 84px}.kommt h2,.passt h2{max-width:none}
+  .zahlen video{transform:none}.zahlen ol{top:auto;bottom:34px;width:auto;right:var(--rand);height:232px}.zahlen li{translate:none}.zahlen .fest::after{inset:48% 0 0;background:linear-gradient(#020d1500,#020d15d9 50%)}.zahlen h2{top:84px}
+  .fragen{grid-template-columns:minmax(0,1fr)}
+}
+/* Ohne Bewegung oder ohne WebGL: gleicher Inhalt, stehende Bilder */
+html:not(.gl) .meer{height:auto}html:not(.gl) .klebt{position:static;height:auto}html:not(.gl) .meer #uhren{top:100svh}html:not(.gl) .klebt .still{height:100svh}html:not(.gl) .wort{height:100svh}html:not(.gl) .laden{position:relative;opacity:1;visibility:visible;height:100svh;background:var(--bild) 70% 50%/cover}
+html:not(.gl) .zahlen,html:not(.gl) .zahlen .fest{height:auto}html:not(.gl) .zahlen video{display:none}html:not(.gl) .zahlen .fest{position:static;padding:120px var(--rand)}html:not(.gl) .zahlen h2,html:not(.gl) .zahlen ol,html:not(.gl) .zahlen li{position:static;translate:none;transform:none;opacity:1;width:auto;height:auto}html:not(.gl) .zahlen li{margin-top:56px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
