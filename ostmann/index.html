@@ -9,7 +9,8 @@
 <section class="meer" id="meer"><i id="uhren"></i><div class="klebt">
   <img class="still" src="m/ende.webp" alt="Stahluhr mit schwarzem Zifferblatt sinkt durch blaugrünes Meerwasser">
   <canvas id="wasser" aria-hidden="true"></canvas>
-  <video id="film" src="m/sturz.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
+  <video id="film" muted playsinline preload="auto" aria-hidden="true"></video>
+  <script>if(document.documentElement.classList.contains('gl'))film.src=innerWidth<901?'m/sturz-klein.mp4?3':'m/sturz.mp4?3'</script>
   <div class="wort"><h1><span>Erst kommt die Uhr.</span> <span>Dann zahlen Sie.</span></h1>
     <p>Fünf Rolex Modelle ohne Vorkasse und ohne Anzahlung. Wir liefern kostenlos, und Sie bezahlen, wenn die Uhr bei Ihnen ist.</p>
     <a class="knopf" href="#uhren">Zu den Uhren</a></div>

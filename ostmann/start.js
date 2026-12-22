@@ -36,7 +36,7 @@ if (M) {
 
   // Bezahlen: der Sturz läuft rückwärts, gesteuert vom Scrollen. Als Blob geladen, damit jedes Bild sofort da ist
   const z = $('bezahlen'), v = $('hoch'), schritte = [...z.querySelectorAll('li')]; let nah = false, q = 0;
-  new IntersectionObserver(async ([e], o) => { if (!e.isIntersecting) return; o.disconnect(); v.src = URL.createObjectURL(await (await fetch('m/auftauchen.mp4?2')).blob()); v.load(); }, { rootMargin: '250%' }).observe(z);
+  new IntersectionObserver(async ([e], o) => { if (!e.isIntersecting) return; o.disconnect(); v.src = URL.createObjectURL(await (await fetch(M.schmal ? 'm/auftauchen-klein.mp4?3' : 'm/auftauchen.mp4?3')).blob()); v.load(); }, { rootMargin: '250%' }).observe(z);
   new IntersectionObserver(([e]) => nah = e.isIntersecting).observe(z);
   const WEG = [[0, 0], [.34, 3.2], [.6, 5], [.82, 6.9], [.94, 7.4], [1, 7.4]], zeit = (p) => { let i = 1; while (i < WEG.length - 1 && WEG[i][0] < p) i++; const a = WEG[i - 1], b = WEG[i]; return a[1] + (b[1] - a[1]) * (p - a[0]) / (b[0] - a[0]); };
   (function auf() { requestAnimationFrame(auf); if (!nah) return; const r = z.getBoundingClientRect(), s = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight))); q += (s - q) * .14;

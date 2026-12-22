@@ -60,7 +60,7 @@ export function meer(c, film, bilder) {
   const lege = (zoom, bx, by, sx, sy) => { const r = asp / (16 / 9), x = (r < 1 ? r : 1) / zoom, y = (r < 1 ? 1 : 1 / r) / zoom; return [x, y, bx - x * sx, by - y * sy]; };
   const M = {
     offen: 0, wort: 1, blasen: 0, schmal: false,
-    mass() { gx = c.clientWidth; gy = c.clientHeight; asp = gx / gy; M.schmal = gx < 901; const d = Math.min(devicePixelRatio || 1, M.schmal ? 1.5 : 1.6); c.width = gx * d; c.height = gy * d; N = [Math.round(250 * Math.sqrt(asp)), Math.round(250 / Math.sqrt(asp))]; for (const x of [A, Z]) if (x) { g.deleteTexture(x.t); g.deleteFramebuffer(x.f); } g.activeTexture(g.TEXTURE5); A = flaeche(); Z = flaeche();
+    mass() { gx = c.clientWidth; gy = c.clientHeight; asp = gx / gy; M.schmal = gx < 901; const d = Math.min(devicePixelRatio || 1, 2); c.width = gx * d; c.height = gy * d; N = [Math.round(250 * Math.sqrt(asp)), Math.round(250 / Math.sqrt(asp))]; for (const x of [A, Z]) if (x) { g.deleteTexture(x.t); g.deleteFramebuffer(x.f); } g.activeTexture(g.TEXTURE5); A = flaeche(); Z = flaeche();
       if (M.schmal) { M.kf = lege(.84, .508, .475, .5, .625); const z = Math.min(.66, .9 * asp / .52 * .72); M.ziel = [.5, .345]; M.ks = lege(z, .49, .446, ...M.ziel); if (M.ks[3] < 0) { M.ks[3] = 0; M.ziel[1] = .446 / M.ks[1]; } M.hell = [-.3, 0]; }
       else { M.kf = lege(Math.min(1.02, Math.max(.86, 1.86 / asp)), .508, .475, .69, .48); M.ziel = [.69, .47]; M.ks = lege(Math.min(1.06, Math.max(.84, 1.88 / asp)), .486, .446, ...M.ziel); M.ks[3] = Math.max(0, Math.min(1 - M.ks[1], M.ks[3])); M.ziel[1] = (.446 - M.ks[3]) / M.ks[1]; M.hell = [.5, 0]; }
       M.schrift?.(); },
