@@ -1,5 +1,5 @@
 // Auftakte rund ums Feiern, ohne Lack: ?auftakt=gedeck | anlass | licht
-import{$,sanft,spanne,bild,buehne,ausschnitt,schmal}from'./auftakt.js';
+import{$,sanft,spanne,bild,buehne,ausschnitt,schmal}from'./auftakt.js?v=4';
 const el=(t,k,e={})=>Object.assign(document.createElement(t),{className:k},e);
 const misch=(a,b,q)=>a+(b-a)*q,klemm=(a,x,b)=>Math.max(a,Math.min(b,x));
 
@@ -46,27 +46,30 @@ float m=mix(1.-rest,1.,alle);
 float y=dot(A,vec3(.3,.55,.15));vec3 D=mix(vec3(y),A,.45)*vec3(.15,.175,.27);D=mix(D,A*.85,smoothstep(.02,.14,A.b-A.r)*.9);
 vec3 c=mix(D,A,m)+schein*(1.-alle*.6)+h*vec3(.09,.055,.02);
 // Der Saal wird dunkel, dann gehen die Scheinwerfer unter der Decke an: in ihren Kegeln wird schon getanzt
-if(tanz>0.){c*=1.-.93*smoothstep(0.,.24,tanz);vec3 T=texture(b,q).rgb,dunst=vec3(0);float hell=.05,voll=smoothstep(.6,1.,tanz);
-for(int i=0;i<4;i++){vec2 v=e-vec2(S[i].x*16./9.,S[i].y);float r=length(v),an=smoothstep(0.,.07,tanz-.2-float(i)*.085);
+if(tanz>0.){c*=1.-.8*smoothstep(0.,.2,tanz);vec3 T=texture(b,q).rgb,dunst=vec3(0);float hell=.05,voll=smoothstep(.6,1.,tanz);
+for(int i=0;i<4;i++){vec2 v=e-vec2(S[i].x*16./9.,S[i].y);float r=length(v),an=smoothstep(0.,.07,tanz-.08-float(i)*.1);
 float w=mix(S[i].z,S[i].w,smoothstep(.2,.85,tanz))+.035*sin(zeit*.9+float(i)*2.1),b2=.13+.9*smoothstep(.55,1.,tanz),d=abs(atan(v.x,v.y)-w);
 float kegel=an*(1.-smoothstep(b2*.45,b2+.07,d))*smoothstep(0.,.05,r);hell+=kegel*(1.15-.25*r);dunst+=F[i]*an*(kegel*exp(-r*1.7)*.42+exp(-r*26.)*.9);}
-T=T*mix(min(hell,1.12),1.,voll)+dunst*(1.-voll);c=mix(c,T,smoothstep(.17,.27,tanz));}
+T=T*mix(min(hell,1.12),1.,voll)+dunst*(1.-voll);c=mix(c,T,smoothstep(.06,.2,tanz));}
 o=vec4(c,1);}`;
 async function licht({klebt,titel,ruhig,maus}){
-  const[a,b]=await Promise.all([bild('b/kopf-abend.webp'),bild('b/fest-tanz.webp')]),c=el('canvas','');c.setAttribute('aria-hidden','true');$('.saalbild').after(c);const B=buehne(c);
+  const a=await bild('b/kopf-abend.webp'),c=el('canvas','');c.setAttribute('aria-hidden','true');$('.saalbild').after(c);const B=buehne(c);
   if(!B){c.remove();a.className='ersatz';a.alt='Der Saal am Abend bei Kerzenlicht';$('.saalbild').after(a);klebt.classList.add('steht');return()=>{}}
-  const{g}=B,M=B.prog(LICHT),ta=B.tex(a),tb=B.tex(b),an=LAMPEN.map(()=>0),s=LAMPEN.map(()=>0);let w=0,h=0,k=[1,1,0,0],p=0,hand=[0,0,0],ziel=0,sicht=true;
+  const{g}=B,M=B.prog(LICHT),ta=B.tex(a),an=LAMPEN.map(()=>0),s=LAMPEN.map(()=>0);let w=0,h=0,k=[1,1,0,0],p=0,hand=[0,0,0],ziel=0,sicht=true,tb=null;
+  // Der Saal steht sofort, das Tanzbild kommt nach
+  bild('b/fest-tanz.webp').then(b=>tb=B.tex(b)).catch(()=>{});
   const zuende=i=>{an[i]||=performance.now()};if(ruhig)an.fill(1);
   const male=z=>{if(c.offsetWidth!=w||c.offsetHeight!=h){w=c.offsetWidth;h=c.offsetHeight;if(!w||!h)return;const d=Math.min(devicePixelRatio||1,1.6);c.width=w*d;c.height=h*d;}
-    const tanz=ruhig?0:spanne(.28,.6,p);k=ausschnitt(w/h,schmal()?misch(.51,.9,sanft(tanz)):.6,.5);
+    const tanz=ruhig||!tb?0:schmal()?spanne(.06,.7,p):spanne(.1,.52,p);k=ausschnitt(w/h,schmal()?misch(.51,.9,sanft(tanz)):.6,.5);
     const jetzt=performance.now();for(let i=0;i<11;i++){const t=(jetzt-an[i])/1000;s[i]=Math.max(an[i]?ruhig?1:1-Math.exp(-3.2*t)+.5*Math.exp(-7*t)*Math.min(1,t*20):0,spanne(.02+i*.018,.06+i*.018,p))}
-    hand[2]+=(ziel-hand[2])*.08;const alle=sanft(spanne(.55,1,s.reduce((x,y)=>x+Math.min(1,y),0)/11)),U=M.U;g.viewport(0,0,c.width,c.height);g.useProgram(M.P);B.lege(0,ta);B.lege(1,tb);g.uniform1i(U.a,0);g.uniform1i(U.b,1);g.uniform4f(U.k,...k);g.uniform3fv(U.L,LAMPEN.flat());g.uniform1fv(U.s,s);g.uniform3f(U.hand,...hand);g.uniform1f(U.zeit,ruhig?0:z/1000%600);g.uniform1f(U.alle,alle);g.uniform1f(U.tanz,tanz);B.male()};
+    hand[2]+=(ziel-hand[2])*.08;const alle=sanft(spanne(.55,1,s.reduce((x,y)=>x+Math.min(1,y),0)/11)),U=M.U;g.viewport(0,0,c.width,c.height);g.useProgram(M.P);B.lege(0,ta);B.lege(1,tb||ta);g.uniform1i(U.a,0);g.uniform1i(U.b,1);g.uniform4f(U.k,...k);g.uniform3fv(U.L,LAMPEN.flat());g.uniform1fv(U.s,s);g.uniform3f(U.hand,...hand);g.uniform1f(U.zeit,ruhig?0:z/1000%600);g.uniform1f(U.alle,alle);g.uniform1f(U.tanz,tanz);B.male()};
   if(ruhig){male(0);addEventListener('resize',()=>male(0));klebt.classList.add('steht');return()=>{}}
-  const wink=el('p','wink',{textContent:maus?'Fahren Sie über Kronleuchter und Kerzen.':'Tippen Sie auf Kronleuchter und Kerzen.'});titel.append(wink);
+  const wink=el('p','wink',{textContent:maus?'Fahren Sie über Kronleuchter und Kerzen.':'Nach unten scrollen, dann wird getanzt'});titel.append(wink);
   const ort=e=>{const r=c.getBoundingClientRect();return[((e.clientX-r.left)/r.width*k[0]+k[2])*16/9,(e.clientY-r.top)/r.height*k[1]+k[3]]};
-  const nah=(e,weit)=>{const o=ort(e);hand[0]=o[0];hand[1]=o[1];ziel=1;let i=-1,d=weit;LAMPEN.forEach((l,j)=>{const x=Math.hypot(o[0]-l[0]*16/9,o[1]-l[1]);if(!an[j]&&x<d){d=x;i=j}});if(i>=0){zuende(i);if(an.every(Boolean))wink.classList.add('weg')}};
+  const nah=(e,weit)=>{const o=ort(e);hand[0]=o[0];hand[1]=o[1];ziel=1;let i=-1,d=weit;LAMPEN.forEach((l,j)=>{const x=Math.hypot(o[0]-l[0]*16/9,o[1]-l[1]);if(!an[j]&&x<d){d=x;i=j}});if(i>=0){zuende(i);if(maus&&an.every(Boolean))wink.classList.add('weg')}};
   klebt.addEventListener('pointermove',e=>nah(e,.085));klebt.addEventListener('pointerdown',e=>nah(e,.2));for(const n of['pointerleave','pointerup','pointercancel'])klebt.addEventListener(n,e=>{if(n!='pointerup'||e.pointerType!='mouse')ziel=0});
-  [0,1,3,2].forEach((i,n)=>setTimeout(()=>zuende(i),900+n*750));
-  new IntersectionObserver(e=>sicht=e.at(-1).isIntersecting).observe(klebt);(function r(z){requestAnimationFrame(r);if(sicht)male(z||0)})();klebt.classList.add('steht');return x=>p=x}
+  if(maus)[0,1,3,2].forEach((i,n)=>setTimeout(()=>zuende(i),900+n*750));else{wink.classList.add('pfeil');LAMPEN.forEach((l,i)=>setTimeout(()=>zuende(i),500+i*230))}
+  new IntersectionObserver(e=>sicht=e.at(-1).isIntersecting).observe(klebt);// Am Telefon reicht fuer das Kerzenflackern jedes zweite Bild, beim Scrollen laeuft jedes
+  let n=0,davor=-1;(function r(z){requestAnimationFrame(r);if(sicht&&(maus||p!=davor||++n%2)){davor=p;male(z||0)}})();klebt.classList.add('steht');return x=>p=x}
 
 export const auftakt=(art,o)=>({gedeck,anlass,licht})[art]({klebt:$('.klebt'),titel:$('.titel'),...o});

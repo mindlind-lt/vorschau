@@ -1,6 +1,6 @@
-import{lack}from'./lack.js';
+import{lack}from'./lack.js?v=4';
 const R=document.documentElement,$=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)],ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches,maus=matchMedia('(hover:hover) and (pointer:fine)').matches;
-const auftakt=$('.auftakt'),klebt=$('.klebt'),titel=$('.titel'),saaltitel=$('.saaltext'),kopf=$('.kopf'),film=$('#film');
+const schmal=matchMedia('(max-width:820px)'),auftakt=$('.auftakt'),klebt=$('.klebt'),titel=$('.titel'),saaltitel=$('.saaltext'),kopf=$('.kopf'),film=$('#film');
 if(!ruhig)R.classList.add('js');else{film.removeAttribute('autoplay');film.pause()}
 requestAnimationFrame(()=>requestAnimationFrame(()=>klebt.classList.add('los')));
 const io=(f,o)=>new IntersectionObserver((es,ob)=>es.forEach(e=>{if(e.isIntersecting){f(e.target);ob.unobserve(e.target)}}),o);
@@ -71,17 +71,19 @@ addEventListener('wheel',e=>{if(streifen.matches||e.ctrlKey||Math.abs(e.deltaX)>
 for(const b of[abend.previousElementSibling,abend,abend.nextElementSibling])b.addEventListener('wheel',e=>{if((rad.drin||rad.raus)&&e.cancelable&&!e.ctrlKey&&Math.abs(e.deltaX)<=Math.abs(e.deltaY))e.preventDefault()},{passive:false});
 let alt=scrollY,stunde=0,warInnen=false;const stufe=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
 function scrolle(){const y=scrollY;
-  if(!ruhig){const p=Math.min(1,Math.max(0,y/(auftakt.offsetHeight-innerHeight)));
+  if(!ruhig){const weg=auftakt.offsetHeight-klebt.offsetHeight,p=Math.min(1,Math.max(0,y/weg));
     if(flaechen.auftakt){flaechen.auftakt.l.lauf=Math.min(1,Math.max(0,(p-.04)/.74));flaechen.auftakt.l.tropfen=p<.02}else $('.still').style.opacity=1-stufe(.1,.6,p);
     neuerAuftakt?.(p);klebt.style.setProperty('--p',p);const t=stufe(.03,.15,p),s=stufe(.56,.74,p);
-    titel.style.cssText=`opacity:${1-t};transform:translateY(${-t*5}rem);visibility:${t==1?'hidden':'visible'}`;saaltitel.style.cssText=`opacity:${s};transform:translateY(${(1-s)*3}rem);visibility:${s?'visible':'hidden'}`}
+    if(R.dataset.fest=='licht'&&schmal.matches){// Am Telefon laeuft die Schrift mit dem Finger, nur das Bild bleibt stehen
+      titel.style.cssText=`opacity:${1-stufe(.36,.56,p)};transform:translateY(${-p*weg}px);visibility:${p>.56?'hidden':'visible'}`;saaltitel.style.cssText=`transform:translateY(${(1-p)*weg}px)`}
+    else{titel.style.cssText=`opacity:${1-t};transform:translateY(${-t*5}rem);visibility:${t==1?'hidden':'visible'}`;saaltitel.style.cssText=`opacity:${s};transform:translateY(${(1-s)*3}rem);visibility:${s?'visible':'hidden'}`}}
   if(!streifen.matches){const l=lage(),in_=innen(l.p),amRad=performance.now()-rad.zeit<200;
     if(in_&&!warInnen&&amRad){rad.drin=rad.fertig=true;rad.schritt=performance.now();zeige(y>alt?0:3)}
     warInnen=in_;if(in_&&amRad&&rad.drin){kopf.classList.add('weg');const z=rast(l,stunde);if(Math.abs(y-z)>1)springe(z);alt=z;return}
     zeige(Math.min(3,Math.max(0,Math.floor(l.p*4))))}
   kopf.classList.toggle('weg',y>alt&&y>60);kopf.classList.toggle('fest',y>innerHeight*.3&&y<alt||y>innerHeight*.3&&kopf.classList.contains('fest'));if(y<innerHeight*.12)kopf.classList.remove('fest');alt=y}
 addEventListener('scroll',scrolle,{passive:true});addEventListener('resize',scrolle);scrolle();
-if(ART)import(FEST?'./feste.js':'./auftakt.js').then(m=>m.auftakt(ART,{ruhig,maus,faerbe:n=>faerbe(n),waehle:a=>{W.anlass=a;schreibe()}})).then(f=>{neuerAuftakt=f;scrolle()}).catch(e=>{console.error(e);klebt.classList.add('steht')});
+if(ART)import(FEST?'./feste.js?v=4':'./auftakt.js?v=4').then(m=>m.auftakt(ART,{ruhig,maus,faerbe:n=>faerbe(n),waehle:a=>{W.anlass=a;schreibe()}})).then(f=>{neuerAuftakt=f;scrolle()}).catch(e=>{console.error(e);klebt.classList.add('steht')});
 
 // Bild austauschen: das neue legt sich mit einer Maske ueber das alte
 function lege(wo,src,alt,art,gilt){const i=new Image();i.src=src;i.alt=alt;i.className=ruhig?'':art;i.decode().catch(()=>{}).then(()=>{if(!gilt())return;wo.append(i);const weg=()=>{while(wo.firstElementChild!=i)wo.firstElementChild.remove();i.className=''};ruhig?weg():i.onanimationend=weg})}
@@ -99,14 +101,20 @@ $$('[data-farbe]').forEach(b=>b.onclick=()=>faerbe(b.dataset.farbe));
 const ZITATE=['„Absolut verblüffend, was hier das Team mit Deko und Raumgestaltung auf die Beine stellt. Das eine Mal war es eine Hochzeit und das andere Mal ein Firmenevent: nicht wieder zu erkennen!“','„War sehr lecker, hatten eine Geburtstag Party - sehr gut.“','„Das Essen war sensationell - kreativ, frisch und auf den Punkt zubereitet.“','„Der gesamte Ablauf hat perfekt funktioniert.“'];
 $$('[data-z]').forEach((b,i,a)=>b.onclick=()=>{if(b.getAttribute('aria-pressed')=='true')return;druecke(a,b);const p=$('#zitat');p.textContent=ZITATE[b.dataset.z];p.classList.remove('kommt');void p.offsetWidth;p.classList.add('kommt')});
 
+// Platz fuer das laengste Zitat freihalten, sonst springt die Seite beim Umschalten
+const zitathoehe=()=>{const p=$('#zitat'),k=p.cloneNode();k.removeAttribute('id');k.style.cssText='position:absolute;visibility:hidden;width:'+p.offsetWidth+'px';p.after(k);p.style.minHeight=Math.max(...ZITATE.map(z=>(k.textContent=z,k.offsetHeight)))+'px';k.remove()};
+document.fonts.ready.then(zitathoehe);let zitatbreite=innerWidth;addEventListener('resize',()=>{if(innerWidth!=zitatbreite){zitatbreite=innerWidth;zitathoehe()}});
+
 // Auftritte
 const rein=io(e=>e.classList.add('auf'),{threshold:.12,rootMargin:'0px 0px -6%'});$$('.da,.bild').forEach(e=>rein.observe(e));
 const spiel=new IntersectionObserver(es=>es.forEach(e=>{if(ruhig)return;e.isIntersecting?e.target.play().catch(()=>{}):e.target.pause()}));$$('[data-film]').forEach(v=>spiel.observe(v));
 
 // Tafel: die Gaeste stossen genau einmal an, danach bleibt das Bild ruhig liegen
 const E=$('.essen'),T=$('.tisch'),V='b/tafel-',K=$$('[data-w]');
-if(!ruhig)io(()=>{const a=Object.assign(document.createElement('video'),{src:'b/toast.mp4',muted:true,playsInline:true,preload:'auto',className:'lage',poster:'b/toast.webp'}),auf=()=>E.classList.add('auf');a.ontimeupdate=()=>{if(a.currentTime>2.7)auf()};
-  T.firstElementChild.after(a);a.onended=()=>{if(a.isConnected)gedeckt(W.essen)};a.play().catch(()=>{a.remove();gedeckt(W.essen);auf()});setTimeout(auf,4200)},{threshold:.45}).observe($('.feld'));
+// Der Film laedt schon vor dem Block und startet, wenn der Tisch zu sehen ist. Am Telefon reicht der mittlere Ausschnitt
+if(!ruhig)io(()=>{const hoch=innerWidth<600,a=Object.assign(document.createElement('video'),{src:hoch?'b/toast-hoch.mp4':'b/toast.mp4',muted:true,playsInline:true,preload:'auto',className:'lage'+(hoch?' mitte':'')}),auf=()=>E.classList.add('auf');a.ontimeupdate=()=>{if(a.currentTime>2.7)auf()};
+  T.firstElementChild.after(a);a.onended=()=>{if(a.isConnected)gedeckt(W.essen)};
+  io(()=>{if(!a.isConnected)return auf();a.play().catch(()=>{a.remove();gedeckt(W.essen);auf()});setTimeout(auf,4200)},{threshold:.55}).observe($('.platz'))},{rootMargin:'100%'}).observe($('.feld'));
 function decke(n){const b=K.find(b=>b.dataset.w==n);W.essen=n;schreibe();if(b.getAttribute('aria-pressed')=='true')return;druecke(K,b);E.classList.add('auf');gedeckt(n)}
 function gedeckt(n){
   const i=new Image();i.src=`${V}${n}.webp`;i.alt='';i.className='lage'+(ruhig?'':' licht');i.decode().catch(()=>{}).then(()=>{if(W.essen!=n)return;T.append(i);const weg=()=>{$$('.lage',T).forEach(x=>{if(x!=i&&i.compareDocumentPosition(x)&2)x.remove()});i.classList.remove('licht')};ruhig?weg():i.onanimationend=weg})}
@@ -133,7 +141,7 @@ function stelle(form,n){const zuviel=n>MAX[form];if(zuviel)form='stehend';W.form
   $('#saaltext').textContent=form=='tisch'?(n==250?'Der Saal ist voll. Mit mehr Gästen wird es ein Fest im Stehen.':`${Math.ceil(n/10)} Tische mit bis zu zehn Plätzen. Das Buffet steht an der Fensterseite.`):form=='reihen'?'Alle Stühle stehen zur Bühne. So sehen auch die hinteren Reihen, wer spricht.':n>250?'Mit mehr als 250 Gästen feiern Sie im Stehen, an Stehtischen im ganzen Saal.':'Stehtische im ganzen Saal, viel Platz zum Reden und Tanzen.';
   schreibe();modell?.zeige(form,n)}
 regler.oninput=()=>stelle(W.form,+regler.value);FK.forEach(b=>b.onclick=()=>stelle(b.dataset.form,Math.min(W.gaeste,MAX[b.dataset.form])));
-io(async()=>{try{const{saal}=await import('./raum.js');modell=saal($('#raum'),{ruhig,schilder:$$('.schilder i')});const lage=()=>modell.versatz(innerWidth>820?-.13:0,innerWidth>820?-.035:0);lage();addEventListener('resize',lage);modell.zeige(W.form,W.gaeste);modell.farbe(W.farbe||'rose')}
+io(async()=>{try{const{saal}=await import('./raum.js?v=4');modell=saal($('#raum'),{ruhig,schilder:$$('.schilder i')});const lage=()=>modell.versatz(innerWidth>820?-.13:0,innerWidth>820?-.035:0);lage();addEventListener('resize',lage);modell.zeige(W.form,W.gaeste);modell.farbe(W.farbe||'rose')}
   catch(e){console.error(e);$('.modell').innerHTML='<img class="ersatz" src="b/saalmodell.webp" alt="Modell des Saals mit runden Tischen, Theke, Tanzfläche und Bühne">';$('.blicke').hidden=true;$('.drehen').hidden=true}},{rootMargin:'120%'}).observe(S);
 $('#raum').addEventListener('pointerdown',()=>S.classList.add('gedreht'));
 $('#abendlicht').onclick=e=>{const an=S.classList.toggle('nacht');e.currentTarget.setAttribute('aria-pressed',an);modell?.abend(an)};
@@ -170,7 +178,7 @@ $$('.wort').forEach(b=>b.onclick=()=>{am=b;b.setAttribute('aria-expanded',true);
 D.addEventListener('close',()=>{am?.setAttribute('aria-expanded',false);am?.focus({preventScroll:true})});D.addEventListener('click',e=>{if(e.target==D){const r=D.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)D.close()}});
 
 // Abschluss: Karte in den Umschlag, Lacksiegel darauf
-// shortcut: oeffnet nur eine fertige E-Mail, vor dem Start an den echten Versand anschliessen.
+// shortcut: oeffnet nur eine fertige Nachricht (WhatsApp oder E-Mail), vor dem Start an den echten Versand anschliessen.
 const form=$('#form'),fehler=$('#fehler'),danach=$('.danach');
 form.addEventListener('input',e=>{e.target.removeAttribute('aria-invalid');fehler.textContent=''});
 form.onsubmit=e=>{e.preventDefault();const name=$('#name').value.trim(),kontakt=$('#kontakt').value.trim(),text=$('#text').value.trim();
@@ -178,6 +186,7 @@ form.onsubmit=e=>{e.preventDefault();const name=$('#name').value.trim(),kontakt=
   const f=[[$('#name'),name,'Bitte tragen Sie Ihren Namen ein.'],[$('#kontakt'),/@.+\.|(\d\D*){6}/.test(kontakt),'Bitte tragen Sie eine E-Mail-Adresse oder Telefonnummer ein.']].filter(x=>{x[1]?x[0].removeAttribute('aria-invalid'):x[0].setAttribute('aria-invalid',true);return!x[1]});
   if(f.length){fehler.textContent=f[0][2];f[0][0].focus();return}
   const tag=W.datum=='offen'?'noch offen':tagtext(W.datum),z=[`Anlass: ${W.anlass}`,`Wunschdatum: ${tag}`,`Gäste: etwa ${W.gaeste}`,`Bestuhlung: ${FORMNAME[W.form]}`,`Essen: ${ESSENNAME[W.essen]}`,`Farbe: ${W.farbe?FARBEN[W.farbe].name:'noch offen'}`,`Name: ${name}`,`Kontakt: ${kontakt}`];if(text)z.push('',text);
+  $('#wa').href=`https://wa.me/491784159243?text=${encodeURIComponent(['Guten Tag, ich möchte in der Fabrik feiern.','',...z].join('\n'))}`;
   $('#mail').href=`mailto:info@fabrik-eventlocation.de?subject=${encodeURIComponent(`Anfrage ${W.anlass}, ${tag}`)}&body=${encodeURIComponent(z.join('\r\n'))}`;
-  danach.hidden=false;form.classList.add('zu');danach.focus({preventScroll:true});form.scrollIntoView({block:'center',behavior:ruhig?'auto':'smooth'})};
+  danach.hidden=false;form.classList.add('zu');danach.focus({preventScroll:true});form.scrollIntoView({block:form.offsetHeight>innerHeight-80?'start':'center',behavior:ruhig?'auto':'smooth'})};
 $('#zurueck').onclick=()=>{form.classList.remove('zu');danach.hidden=true;wort('anlass').focus()};
