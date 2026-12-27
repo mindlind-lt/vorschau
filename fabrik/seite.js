@@ -98,11 +98,11 @@ R.style.setProperty('--lack',FARBEN.rose.f);
 $$('[data-farbe]').forEach(b=>b.onclick=()=>faerbe(b.dataset.farbe));
 
 // Stimmen
-const ZITATE=['„Absolut verblüffend, was hier das Team mit Deko und Raumgestaltung auf die Beine stellt. Das eine Mal war es eine Hochzeit und das andere Mal ein Firmenevent: nicht wieder zu erkennen!“','„War sehr lecker, hatten eine Geburtstag Party - sehr gut.“','„Das Essen war sensationell - kreativ, frisch und auf den Punkt zubereitet.“','„Der gesamte Ablauf hat perfekt funktioniert.“'];
-$$('[data-z]').forEach((b,i,a)=>b.onclick=()=>{if(b.getAttribute('aria-pressed')=='true')return;druecke(a,b);const p=$('#zitat');p.textContent=ZITATE[b.dataset.z];p.classList.remove('kommt');void p.offsetWidth;p.classList.add('kommt')});
+// Jeder Name fuehrt zur eigenen Rezension bei Google (data-r = Kennung der Rezension)
+$$('[data-z]').forEach((b,i,a)=>b.onclick=()=>{if(b.getAttribute('aria-pressed')=='true')return;const l=$('#zitatlink'),alt=$('[data-z][aria-pressed=true]').dataset.r;l.href=l.href.replace(alt,b.dataset.r);druecke(a,b);const p=$('#zitat');p.textContent=b.dataset.t;p.classList.remove('kommt');void p.offsetWidth;p.classList.add('kommt')});
 
 // Platz fuer das laengste Zitat freihalten, sonst springt die Seite beim Umschalten
-const zitathoehe=()=>{const p=$('#zitat'),k=p.cloneNode();k.removeAttribute('id');k.style.cssText='position:absolute;visibility:hidden;width:'+p.offsetWidth+'px';p.after(k);p.style.minHeight=Math.max(...ZITATE.map(z=>(k.textContent=z,k.offsetHeight)))+'px';k.remove()};
+const zitathoehe=()=>{const p=$('#zitat'),k=p.cloneNode();k.removeAttribute('id');k.style.cssText='position:absolute;visibility:hidden;width:'+p.offsetWidth+'px';p.after(k);p.style.minHeight=Math.max(...$$('[data-t]').map(z=>(k.textContent=z.dataset.t,k.offsetHeight)))+'px';k.remove()};
 document.fonts.ready.then(zitathoehe);let zitatbreite=innerWidth;addEventListener('resize',()=>{if(innerWidth!=zitatbreite){zitatbreite=innerWidth;zitathoehe()}});
 
 // Auftritte
