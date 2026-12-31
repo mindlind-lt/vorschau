@@ -27,19 +27,19 @@ export function studio(renderer) {
 }
 
 function zifferblatt(u, R) {
-  const hell = u.id === 'daytona', schrift = hell ? '#17191a' : '#f1efe8';
+  const c0 = new T.Color(u.zb), hell = c0.getHSL({}).l > .5, ton = (f) => '#' + c0.clone().multiplyScalar(f).getHexString(), schrift = hell ? '#17191a' : '#f1efe8';
   return leinwand(2048, (g, h) => {
     const k = h / R;
     if (u.sonne) {
       const c = g.createConicGradient(0, 0, 0);
-      for (let i = 0; i <= 8; i++) c.addColorStop(i / 8, i % 2 ? '#2f66b4' : '#0c2346');
+      for (let i = 0; i <= 8; i++) c.addColorStop(i / 8, i % 2 ? ton(hell ? 1.12 : 2.1) : ton(hell ? .8 : .5));
       g.fillStyle = c;
     } else g.fillStyle = u.zb;
     g.fillRect(-h, -h, 2 * h, 2 * h);
     g.strokeStyle = schrift; g.fillStyle = schrift; g.textAlign = 'center'; g.textBaseline = 'middle';
     for (let i = 0; i < 60; i++) { const a = i / 60 * TAU, l = i % 5 ? .7 : 1.1; g.lineWidth = (i % 5 ? .1 : .2) * k; g.beginPath(); g.moveTo(...pol((R - .35) * k, a)); g.lineTo(...pol((R - .35 - l) * k, a)); g.stroke(); }
     g.font = `500 ${1.15 * k}px ${F}`;
-    const [a, b] = { submariner: ['Submariner', '300 m'], gmt: ['GMT', 'Zweite Zeitzone'], datejust: ['Datejust', 'Automatik'], daytona: ['Daytona', ''], explorer: ['Explorer', 'Automatik'] }[u.id];
+    const a = u.name, b = u.zeile;
     if (!u.chrono) { g.fillText(a, 0, 4.6 * k); g.font = `400 ${.92 * k}px ${F}`; g.fillText(b, 0, 6 * k); }
     else { g.fillText(a, 0, -7 * k); }
     if (u.marken === 'ziffern') { g.font = `500 ${4.6 * k}px ${F}`; g.fillText('3', 10.1 * k, .2 * k); g.fillText('9', -10.1 * k, .2 * k); g.fillText('6', 0, 10.2 * k); }

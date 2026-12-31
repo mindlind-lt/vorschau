@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Kontakt · Ostmann</title><meta name="description" content="Fragen zu einer Uhr, zur Lieferung oder zur Bezahlung? Schreiben Sie uns."><meta name="theme-color" content="#020D15">
+<link rel="icon" href="zeichen.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="stil.css"><link rel="stylesheet" href="shop.css"><link rel="stylesheet" href="bedienung.css"></head><body>
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<header class="kopf"><a class="marke" href="index.html">Ostmann <small>Entwurf</small></a><nav aria-label="Hauptmenü"><a href="uhren.html">Uhren</a><a href="index.html#bezahlen">Bezahlung</a><a href="kontakt.html" aria-current="page">Kontakt</a></nav></header>
+<main id="inhalt">
+<section class="kasse"><form id="anfrage" class="formular" novalidate data-art="Anfrage"><h1>Was möchten Sie wissen?</h1><p class="test" data-test hidden>Testbetrieb: Es wird nichts bestellt und nichts gesendet. Bitte geben Sie keine echten Daten ein.</p>
+  <fieldset class="felder"><legend class="unsichtbar">Ihre Nachricht</legend>
+  <div class="feld "><label for="name">Name</label><input id="name" name="name" autocomplete="name" required><p class="fehler" id="name-f" hidden></p></div>
+  <div class="feld "><label for="email">E-Mail</label><input id="email" name="email" type="email" autocomplete="email" required><p class="fehler" id="email-f" hidden></p></div>
+  <div class="feld"><label for="nachricht">Nachricht</label><textarea id="nachricht" name="nachricht" rows="6" required></textarea><p class="fehler" id="nachricht-f" hidden></p></div></fieldset><input class="honig" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <p class="summe" id="fehlersumme" role="alert" hidden></p>
+  <button class="knopf" type="submit">Nachricht senden</button><p class="recht">Ihre Angaben nutzen wir nur für die Antwort. Mehr dazu im <a href="datenschutz.html">Datenschutz</a>.</p></form>
+  <aside><img src="m/paket.webp" alt="Schwarzes Paket auf nassem Fels am Meer"><div><h2>Ostmann gibt es nur online</h2><p>Einen Laden haben wir nicht. Deshalb schicken wir Ihnen die Uhr zuerst nach Hause, und Sie bezahlen danach.</p></div></aside></section>
+<section class="danke" id="danke" hidden tabindex="-1"></section>
+</main>
+<footer>
+  <nav aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="agb.html">AGB</a><a href="widerruf.html">Widerruf</a><a href="kontakt.html">Kontakt</a></nav>
+  <p>Entwurf eines Onlineshops. Hier werden keine Uhren verkauft, Preise und Abbildungen sind Beispiele. Rolex und die Modellnamen sind Marken der Rolex SA. Es besteht keine Verbindung zu Rolex.</p></footer>
+<script type="module" src="kopf.js"></script><script type="module" src="formular.js"></script>
+</body></html>
