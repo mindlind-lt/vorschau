@@ -1,10 +1,10 @@
-// Reservierungsanfrage. Öffnungstage und Uhrzeiten stehen in zeiten.json, anfrage.php prüft dieselbe Datei
+// Reservierungsanfrage. Öffnungstage und Uhrzeiten stehen in zeiten.json
 {
   const cfg = JSON.parse($('#res-zeiten').textContent);
   const form = $('#book-form'), info = $('#b-hint'), wish = $('#b-wish'), guests = $('#b-guests');
   const cal = $('#kalender'), times = $('#uhrzeiten'), fDate = $('#b-date'), fTime = $('#b-time');
-  const send = $('.senden', form), panne = $('#b-panne'), danke = $('#b-danke'), extra = $('#b-extra');
-  let datum = '', zeit = '', busy = false, since = Date.now();
+  const danke = $('#b-danke'), extra = $('#b-extra');
+  let datum = '', zeit = '';
 
   // Datum als JJJJ-MM-TT, gerechnet wird mittags, damit die Zeitumstellung keinen Tag verschiebt
   const iso = d => [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-');
@@ -144,64 +144,41 @@
     if (text) control(f).setAttribute('aria-invalid', 'true'); else control(f).removeAttribute('aria-invalid');
   };
   const pruefen = () => {
-    const v = form.elements, mail = v.email.value.trim(), tel = v.telefon.value.trim(), e = {};
+    const e = {};
     if (!datum || !frei(datum)) e.datum = 'Bitte wählen Sie einen Tag.';
     if (datum && slots(datum).length && !zeit) e.zeit = 'Bitte wählen Sie eine Uhrzeit.';
-    if (v.name.value.trim().length < 2) e.name = 'Bitte tragen Sie Ihren Namen ein.';
+    if (form.elements.name.value.trim().length < 2) e.name = 'Bitte tragen Sie Ihren Namen ein.';
     if (count() < 1) e.personen = 'Für wie viele Personen?';
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)) e.email = mail ? 'Diese E-Mail-Adresse ist unvollständig.' : 'Bitte tragen Sie Ihre E-Mail-Adresse ein.';
-    if (tel && tel.replace(/\D/g, '').length < 6) e.telefon = 'Diese Nummer ist zu kurz.';
     return e;
   };
   const zeigen = e => {
-    ['datum', 'zeit', 'name', 'personen', 'email', 'telefon', 'wunsch'].forEach(f => fehler(f, e[f]));
+    ['datum', 'zeit', 'name', 'personen'].forEach(f => fehler(f, e[f]));
     const f = Object.keys(e).find(control);
-    if (e.wunsch) open(true);
     if (f) control(f).focus();
   };
   form.addEventListener('input', e => { const f = e.target.closest('[data-f]'); if (f) fehler(f.dataset.f); });
 
-  // Senden
-  const laden = on => { busy = on; form.classList.toggle('laedt', on); form.setAttribute('aria-busy', on); send.setAttribute('aria-disabled', on); $('span', send).textContent = on ? 'Wird gesendet …' : 'Reservierung anfragen'; };
-  const pech = text => {
-    panne.innerHTML = '<strong></strong><span></span>';
-    $('strong', panne).textContent = text;
-    $('span', panne).innerHTML = 'Ihre Angaben stehen noch hier. Oder rufen Sie uns an: <a href="tel:+4921313666772">02131 3666772</a>';
-    panne.hidden = false;
-  };
-  form.addEventListener('submit', async ev => {
+  // Aus den Angaben wird eine fertige Nachricht, abschicken muss sie der Gast selbst
+  const waLink = $('#b-wa'), mailLink = $('#b-mail-link');
+  form.addEventListener('submit', ev => {
     ev.preventDefault();
-    if (busy) return;
-    panne.hidden = true;
     const e = pruefen(); zeigen(e);
     if (Object.keys(e).length) return;
-    // GitHub Pages hat kein PHP: In der Vorschau verlassen die Angaben den Browser nicht
-    if (location.hostname.endsWith('.github.io')) return pech('Das ist eine Vorschau. Hier wird noch nichts gesendet.');
-    const v = form.elements, data = {
-      datum, zeit, personen: count(), name: v.name.value.trim(), email: v.email.value.trim(), telefon: v.telefon.value.trim(),
-      wunsch: wish.value.trim(), adresse2: v.adresse2.value, dauer: Date.now() - since,
-    };
-    laden(true);
-    try {
-      const r = await fetch(form.action, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data), signal: AbortSignal.timeout(25000) });
-      const a = await r.json().catch(() => ({}));
-      if (r.ok && a.ok === true) fertig(data, a.bestaetigung);
-      else if (r.status === 422 && a.fehler) zeigen(a.fehler);
-      else pech(a.meldung || 'Die Anfrage ist nicht angekommen. Bitte versuchen Sie es noch einmal.');
-    } catch { pech('Keine Verbindung. Bitte versuchen Sie es noch einmal.'); }
-    laden(false);
-  });
-  const fertig = (d, post) => {
-    $('#b-danke-was').textContent = `${lang(d.datum)}${d.zeit ? ', ' + uhr(d.datum, d.zeit) : ''}, ${d.personen === 1 ? 'eine Person' : d.personen + ' Personen'}. Ihr Tisch ist noch nicht fest: Wir prüfen den Abend und melden uns bei Ihnen.`;
-    $('#b-danke-post').textContent = post ? `Eine Eingangsbestätigung geht an ${d.email}.` : `Die Eingangsbestätigung an ${d.email} konnten wir nicht senden. Ihre Anfrage haben wir trotzdem.`;
+    const perMail = ev.submitter?.value === 'mail', wunsch = wish.value.trim();
+    const wann = fmt(datum, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    const text = ['Guten Tag, ich möchte einen Tisch im Krembar reservieren.', '',
+      `${wann} (${art(datum) === 'fr' ? 'Karaoke' : 'Buffet'})`, `Uhrzeit: ${zeit ? uhr(datum, zeit) : 'nach Absprache'}`, `Personen: ${count()}`,
+      `Name: ${form.elements.name.value.trim()}`, ...(wunsch ? [`Wunsch: ${wunsch}`] : [])].join('\n');
+    waLink.href = waLink.href.split('?')[0] + '?text=' + encodeURIComponent(text);
+    mailLink.href = mailLink.href.split('?')[0] + `?subject=${encodeURIComponent('Reservierung ' + wann)}&body=${encodeURIComponent(text.replace(/\n/g, '\r\n'))}`;
+    $('#b-danke-was').textContent = `${lang(datum)}${zeit ? ', ' + uhr(datum, zeit) : ''}, ${count() === 1 ? 'eine Person' : count() + ' Personen'}.`;
+    $('#b-danke-wo').textContent = perMail ? 'Ihrem E-Mail-Programm' : 'WhatsApp';
     danke.style.minHeight = innerWidth > 820 ? form.offsetHeight + 'px' : '';
+    (perMail ? mailLink : waLink).click();
     form.hidden = true; danke.hidden = false; danke.focus({ preventScroll: true });
     if (danke.getBoundingClientRect().top < 0) danke.scrollIntoView({ block: 'center' });
-  };
-  $('#b-neu').addEventListener('click', () => {
-    setDate(''); wish.value = ''; open(false); since = Date.now();
-    danke.hidden = true; form.hidden = false; fDate.focus();
   });
+  $('#b-neu').addEventListener('click', () => { danke.hidden = true; form.hidden = false; fDate.focus(); });
 
   // Der Knopf auf der Karaoke-Bühne stellt den nächsten freien Freitag ein, den Sprung macht der Link selbst
   $('#b-freitag').addEventListener('click', () => {

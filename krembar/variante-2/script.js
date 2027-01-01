@@ -1,6 +1,9 @@
 // Seite startet immer oben: kein Sprung zum Anker aus der Adresse, keine alte Scrollposition
 history.scrollRestoration = 'manual';
-if (location.hash) { history.replaceState(null, '', location.pathname + location.search); scrollTo(0, 0); }
+// Ausnahme: ein Link von einer anderen Seite dieser Website, zum Beispiel von /feiern/ zu /#reservieren
+const vonInnen = performance.getEntriesByType('navigation')[0]?.type === 'navigate' && document.referrer.startsWith(location.origin + '/');
+if (location.hash && !vonInnen) { history.replaceState(null, '', location.pathname + location.search); scrollTo(0, 0); }
+else if (location.hash) addEventListener('load', () => document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' }));
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, touch = matchMedia('(pointer: coarse)').matches;

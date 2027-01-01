@@ -174,6 +174,7 @@ details p{padding:0 1.5rem 1.5rem;max-width:38em}
 .tisch-form{grid-column:7/-1;position:relative;z-index:1}
 .tisch h2{font-size:clamp(2.5rem,5vw,5rem)}
 .kontakt{margin:.9rem 0 1.5rem}
+.kontakt a{white-space:nowrap}
 
 /* Reservierungsanfrage */
 .res{--feld:#14100D;--linie:#82786B;--still:#39322B;--r:8px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
@@ -222,25 +223,13 @@ button.box:disabled>svg,.box:has(>:disabled)>svg{color:#8A8074}
 /* Die 4px Luft lassen den Fokusring innerhalb des beschnittenen Kastens stehen */
 .extra-inhalt>div{overflow:hidden;margin:0 -4px;padding-inline:4px}
 .offen .extra-inhalt>div{padding-block:6px 4px}
-.falle{position:absolute;left:-9999px}
-.panne{grid-column:1/-1;display:grid;gap:.15rem;padding:.8rem 14px;border-radius:8px;background:#4B1A10;color:#FFE1D8;font-size:.9375rem;line-height:1.45;animation:ein .35s var(--aus)}
-.panne[hidden]{display:none}
 .senden{grid-column:1/-1;min-height:52px;border-radius:8px;gap:.7em}
-.senden i{display:none;width:18px;height:18px;border:2.5px solid #05050540;border-top-color:var(--kessel);border-radius:50%;animation:dreh .8s linear infinite}
-.laedt .senden{background:#C98B25;cursor:progress;transform:none}
-.laedt .senden i{display:block}
-.laedt>:not(.senden){opacity:.55;pointer-events:none;transition:opacity .2s}
-@keyframes dreh{to{rotate:360deg}}
 .hint{grid-column:1/-1;font-size:.875rem;line-height:1.5;color:var(--asche)}
 .danke{display:grid;align-content:center;justify-items:start;gap:.9rem;outline:0}
 .danke[hidden]{display:none}
 .danke>*{animation:ein .6s var(--aus) both}
 .danke h3{font-size:clamp(2rem,3.2vw,3rem)}
 .danke p{max-width:32em}
-.danke>svg{width:56px;fill:none;stroke:var(--rosa);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.danke path{stroke-dasharray:32;animation:haken .5s .25s var(--aus) both}
-@keyframes haken{from{stroke-dashoffset:32}to{stroke-dashoffset:0}}
-.neu{width:auto;margin-top:.5rem;padding-inline:1.25rem}
 
 .klapp{position:absolute;inset:auto;margin:0;width:336px;padding:14px;border:1px solid #4A4138;border-radius:12px;background:#1B1612;color:var(--reis);box-shadow:0 20px 50px #000c;transition:opacity .2s,translate .3s var(--aus),display .2s allow-discrete,overlay .2s allow-discrete;opacity:0;translate:0 -6px}
 .klapp:popover-open{opacity:1;translate:0 0}
@@ -322,8 +311,6 @@ h2[data-reveal]{padding-block:.22em;margin-block:-.22em}
   summary{padding:1.05rem 1.1rem}details p{padding:0 1.1rem 1.25rem}
   .tisch img{width:130vw;justify-self:center;margin:0 0 -6vw}
 }
-/* Schmale Maske: Adressen brauchen die ganze Zeile */
-@media (max-width:560px),(min-width:821px) and (max-width:1000px){.breit{grid-column:1/-1}}
 @media (max-width:560px){
   .res{gap:13px 12px}
   .res .box:not(.stufe){padding-inline:12px;gap:8px}
@@ -335,7 +322,6 @@ h2[data-reveal]{padding-block:.22em;margin-block:-.22em}
 }
 @media (prefers-reduced-motion:reduce){
   .res *,.danke *,.klapp{animation:none!important;transition:none!important}
-  .laedt .senden i{animation:dreh 2s linear infinite!important}
   html{scroll-behavior:auto}
   .js [data-reveal]{-webkit-mask:none;mask:none;translate:none;transition:none}
   .konzert img{scale:1}
@@ -343,4 +329,43 @@ h2[data-reveal]{padding-block:.22em;margin-block:-.22em}
   .buffet .buehne{height:auto}
   .buffet .fahrt{position:relative;height:70svh}
   .fahrt-text{position:relative;padding-top:2rem;background:none}
+}
+
+/* WhatsApp: Zeichen, fester Knopf, zweiter Weg per E-Mail */
+.i-wa,.res .i-wa{flex:none;width:1.3em;height:1.3em;margin-right:.55em;fill:currentColor;stroke:none}
+.senden{gap:0}
+.wa-fest{position:sticky;bottom:max(1.25rem,env(safe-area-inset-bottom));z-index:15;height:0;pointer-events:none;transition:opacity .25s,translate .4s var(--aus),visibility 0s}
+.wa-fest .btn{position:absolute;right:var(--rand);bottom:0;pointer-events:auto;box-shadow:0 10px 30px #000a}
+.wa-fest.weg{opacity:0;translate:0 14px;visibility:hidden;transition:opacity .2s,translate .2s,visibility 0s .2s}
+.mailweg{grid-column:1/-1;justify-self:center;min-height:44px;padding:0 .5rem;border:0;background:none;cursor:pointer;font-size:1rem;text-decoration:underline 1px;text-underline-offset:.2em;transition:color .2s}
+.mailweg:hover,.danke-wege a:hover{color:var(--rosa)}
+.danke-wege{display:flex;flex-wrap:wrap;align-items:center;gap:0 1.25rem}
+.danke-wege .mailweg{padding:0}
+
+/* Unterseiten: Feiern, Impressum, Datenschutz, 404 */
+.feier-start{min-height:min(100svh,70vw)}
+.feier-start h1{grid-column:1/8;grid-row:1/3;font-size:var(--gross)}
+.feier-start .lead,.feier-start .btn{grid-column:8/-1}
+.feier-start .btn{justify-self:start;margin-top:1.5rem}
+.anlass{grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:baseline;margin-top:clamp(40px,5vw,80px)}
+.anlass h3{grid-column:1/8;font-size:clamp(3rem,8.6vw,8.5rem)}
+.anlass p{grid-column:8/-1}
+.raeume .zwei{grid-template-columns:1fr 1.16fr}
+.feier-ende{padding:0 var(--rand) clamp(80px,11vw,170px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:end}
+.feier-ende h2{grid-column:1/8}
+.feier-ende div{grid-column:8/-1}
+.raeume-link{margin-top:clamp(40px,4vw,64px);font-size:var(--lead)}
+.recht{padding:clamp(130px,14vw,200px) var(--rand) clamp(80px,9vw,140px);max-width:calc(46rem + var(--rand)*2)}
+.recht h1{font-size:clamp(2.5rem,6vw,5rem);margin-bottom:2.5rem;hyphens:auto}
+.recht h2{font:600 var(--lead)/1.3 "Golos",sans-serif;letter-spacing:0;margin:2.25rem 0 .6rem}
+.recht p+p,.recht p+ul,.recht ul+p{margin-top:.9rem}
+.recht ul{list-style:disc;padding-left:1.2em}
+.recht .btn{margin-top:2rem}
+@media (max-width:820px){
+  .feier-start{min-height:88svh}
+  .feier-start h1{grid-row:auto}
+  .feier-start h1,.feier-start .lead,.feier-start .btn,.anlass>*,.feier-ende>*{grid-column:1/-1!important}
+  .anlass h3{font-size:14.5vw}
+  .anlass p,.feier-ende div{margin-top:1rem}
+  .raeume .zwei{grid-template-columns:1fr}
 }
